@@ -87,6 +87,9 @@ function ProjectRow({
   );
 }
 
+// Preview is w-64 and sits 20px right of the cursor
+const PREVIEW_SPACE = 256 + 20;
+
 export function WorkList() {
   const [cursor, setCursor] = useState<CursorState>({
     visible: false, src: "", title: "",
@@ -99,7 +102,9 @@ export function WorkList() {
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    x.set(e.clientX - rect.left);
+    // Clamp so the preview never runs past the right edge of the screen
+    const maxX = document.documentElement.clientWidth - PREVIEW_SPACE;
+    x.set(Math.min(e.clientX, maxX) - rect.left);
     y.set(e.clientY - rect.top);
   };
 

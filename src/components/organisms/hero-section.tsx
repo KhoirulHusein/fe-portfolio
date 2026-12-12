@@ -224,9 +224,9 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Bottom row */}
+        {/* Bottom row — right padding keeps "Scroll" clear of the fixed audio button */}
         <motion.div
-          className="flex items-center justify-between text-xs tracking-widest uppercase text-muted-foreground"
+          className="flex items-center justify-between pr-16 2xl:pr-0 text-xs tracking-widest uppercase text-muted-foreground"
           style={{ fontFamily: "var(--font-instrument-sans)" }}
           {...fadeUp(1.2)}
         >

@@ -18,6 +18,8 @@ export interface ProjectCard {
   description: string;
   title: string;
   src: string;
+  /** Silent looping .mp4 (16:9) for the detail page header — `src` shows until it loads */
+  video?: string;
   ctaText: string;
   ctaLink: string;
   tech?: string[];
@@ -121,7 +123,8 @@ export const projectCards: ProjectCard[] = [
     id: "upconnect",
     description: "Universitas Pancasila",
     title: "Upconnect — Alumni Network",
-    src: "/actionItem/upconnect/landing_page_en.png",
+    src: "/actionItem/upconnect/landing_en.png",
+    video: "/actionItem/upconnect/demo.mp4",
     ctaText: "Visit",
     ctaLink: "https://upconnect.univpancasila.ac.id",
     tech: ["React Router v7", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Prisma", "PostgreSQL", "Docker"],
@@ -154,8 +157,8 @@ export const projectCards: ProjectCard[] = [
       },
       {
         images: [
-          { src: "/actionItem/upconnect/landing_page_id.png", alt: "Upconnect landing page", caption: "Landing page" },
-          { src: "/actionItem/upconnect/oauth_upconnect.png", alt: "OAuth login", caption: "University SSO — one login across platforms" },
+          { src: "/actionItem/upconnect/landing_id.png", alt: "Upconnect landing page", caption: "Landing page" },
+          { src: "/actionItem/upconnect/sso_clients.png", alt: "OAuth login", caption: "University SSO — one login across platforms" },
         ],
       },
       {
@@ -170,7 +173,7 @@ export const projectCards: ProjectCard[] = [
             </p>
             <p>
               The first real work was cleaning. Records without sufficient completeness were dropped,
-              bringing the working dataset down to 27,000+ alumni. Smaller, but reliable. That
+              bringing the working dataset down to 30,000+ alumni. Smaller, but reliable. That
               distinction matters more than the bigger number.
             </p>
           </>
@@ -178,8 +181,8 @@ export const projectCards: ProjectCard[] = [
       },
       {
         images: [
-          { src: "/actionItem/upconnect/alumni_network.png", alt: "Alumni network", caption: "Alumni directory" },
-          { src: "/actionItem/upconnect/career_center.png", alt: "Career center", caption: "Career center and job board" },
+          { src: "/actionItem/upconnect/network.png", alt: "Alumni network", caption: "Alumni directory" },
+          { src: "/actionItem/upconnect/jobs_board.png", alt: "Career center", caption: "Career center and job board" },
         ],
       },
       {
@@ -187,7 +190,7 @@ export const projectCards: ProjectCard[] = [
         text: () => (
           <>
             <p>
-              Even with clean data, showing alumni a list of 27,000 names solves nothing. The
+              Even with clean data, showing alumni a list of 30,000 names solves nothing. The
               problem shifted from data quality to relevance: how do you surface the right
               connections without asking people to search through strangers?
             </p>

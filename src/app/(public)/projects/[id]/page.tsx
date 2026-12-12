@@ -265,6 +265,23 @@ export default function ProjectDetailPage() {
               sizes="(max-width: 1280px) 100vw, 1280px"
               priority
             />
+            {/* Sits over the image; reduced-motion visitors keep the still */}
+            {project.video && (
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover object-top motion-reduce:hidden"
+              >
+                <source
+                  src={project.video}
+                  type="video/mp4"
+                  media="(prefers-reduced-motion: no-preference)"
+                />
+              </video>
+            )}
           </div>
         </motion.div>
       )}

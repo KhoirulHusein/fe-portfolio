@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import HeroSection from "@/components/organisms/hero-section";
 import AboutSection from "@/components/organisms/about-section";
 import ProjectsSection from "@/components/organisms/projects-section";
@@ -47,12 +46,12 @@ function SectionBackground() {
   );
 }
 
-function PageContent({ audioEnabled }: { audioEnabled: boolean }) {
+function PageContent() {
   return (
     <>
       <SectionBackground />
 
-      <AudioController isEnabled={audioEnabled} />
+      <AudioController />
 
       {/* Counter on LEFT — audio button stays on right, no overlap */}
       <SectionCounter />
@@ -70,12 +69,10 @@ function PageContent({ audioEnabled }: { audioEnabled: boolean }) {
 }
 
 export default function Home() {
-  const [audioEnabled, setAudioEnabled] = useState(false);
-
   return (
     <LenisProvider>
-      <PageLoader onAudioChoice={(withAudio) => setAudioEnabled(withAudio)} />
-      <PageContent audioEnabled={audioEnabled} />
+      <PageLoader />
+      <PageContent />
     </LenisProvider>
   );
 }

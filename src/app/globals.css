@@ -236,9 +236,10 @@
 }
 
 /* ─── Custom Cursor (desktop / fine pointer only) ─────────── */
-@media (hover: hover) and (pointer: fine) {
-  html { cursor: none; }
-  a, button, [role="button"] { cursor: none; }
+/* Hide the native cursor only where <CustomCursor> is mounted and visible (md+) */
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  html:has([data-custom-cursor]),
+  html:has([data-custom-cursor]) :is(a, button, [role="button"]) { cursor: none; }
 }
 
 /* ─── Reduced Motion ──────────────────────────────────────── */

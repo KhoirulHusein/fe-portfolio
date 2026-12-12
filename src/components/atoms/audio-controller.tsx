@@ -4,26 +4,18 @@ import { motion } from "motion/react";
 import { useEffect, useCallback, useState } from "react";
 import { AudioManager } from "@/lib/audio-manager";
 
-interface AudioControllerProps {
-  isEnabled: boolean;
-}
-
-export function AudioController({ isEnabled }: AudioControllerProps) {
-  const [isPlaying, setIsPlaying] = useState(() => 
-    isEnabled ? AudioManager.isPlaying() : false
-  );
+export function AudioController() {
+  const [isPlaying, setIsPlaying] = useState(false);
 
   // Sync with actual audio state
   useEffect(() => {
-    if (!isEnabled) return;
-
     // Poll for state changes (since we can't easily add event listeners to the shared instance)
     const interval = setInterval(() => {
       setIsPlaying(AudioManager.isPlaying());
     }, 200);
 
     return () => clearInterval(interval);
-  }, [isEnabled]);
+  }, []);
 
   const toggleAudio = useCallback(() => {
     if (AudioManager.isPlaying()) {
@@ -34,9 +26,6 @@ export function AudioController({ isEnabled }: AudioControllerProps) {
       setIsPlaying(true);
     }
   }, []);
-
-  // Don't render if audio was not enabled
-  if (!isEnabled) return null;
 
   return (
     <motion.button
