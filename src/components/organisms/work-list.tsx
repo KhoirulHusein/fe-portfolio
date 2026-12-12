@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import Image from "next/image";
+import { motion, AnimatePresence, useMotionValue } from "motion/react";
 import { projectCards } from "@/config/projects.config";
 import { Diamond } from "@/components/atoms/diamond";
 import { useScramble } from "@/hooks/use-scramble";
@@ -10,8 +11,6 @@ type BezierCurve = [number, number, number, number];
 const ease: BezierCurve = [0.215, 0.61, 0.355, 1];
 
 interface CursorState {
-  x: number;
-  y: number;
   visible: boolean;
   src: string;
   title: string;
@@ -90,14 +89,18 @@ function ProjectRow({
 
 export function WorkList() {
   const [cursor, setCursor] = useState<CursorState>({
-    x: 0, y: 0, visible: false, src: "", title: "",
+    visible: false, src: "", title: "",
   });
   const containerRef = useRef<HTMLDivElement>(null);
+  // Motion values, not state — following the mouse must not re-render the list
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    setCursor((c) => ({ ...c, x: e.clientX - rect.left, y: e.clientY - rect.top }));
+    x.set(e.clientX - rect.left);
+    y.set(e.clientY - rect.top);
   };
 
   const handleEnter = (src: string, title: string) => {
@@ -121,22 +124,19 @@ export function WorkList() {
         {cursor.visible && (
           <motion.div
             key={cursor.src}
-            className="absolute pointer-events-none z-50 w-64 aspect-video rounded-sm overflow-hidden shadow-2xl"
+            className="absolute top-0 left-0 pointer-events-none z-50 w-64 aspect-video rounded-sm overflow-hidden shadow-2xl"
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}
             transition={{ duration: 0.25, ease }}
-            style={{
-              left: cursor.x,
-              top: cursor.y,
-              transform: "translate(20px, -50%)",
-            }}
+            style={{ x, y, translateX: 20, translateY: "-50%" }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={cursor.src}
               alt={cursor.title}
-              className="w-full h-full object-cover object-top"
+              fill
+              sizes="256px"
+              className="object-cover object-top"
             />
           </motion.div>
         )}

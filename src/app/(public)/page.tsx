@@ -28,7 +28,8 @@ const SECTION_BG_LIGHT: Record<string, string> = {
   contact: "hsl(45, 12%, 92%)",
 };
 
-function PageContent({ audioEnabled }: { audioEnabled: boolean }) {
+// Own component so a section change re-renders this div, not the whole page
+function SectionBackground() {
   const activeSection  = useActiveSection();
   const { resolvedTheme } = useTheme();
 
@@ -36,15 +37,20 @@ function PageContent({ audioEnabled }: { audioEnabled: boolean }) {
   const bgMap = resolvedTheme === "light" ? SECTION_BG_LIGHT : SECTION_BG_DARK;
 
   return (
+    <div
+      className="fixed inset-0 -z-10"
+      style={{
+        backgroundColor: bgMap[activeSection] ?? bgMap.hero,
+        transition: "background-color 0.9s cubic-bezier(0.215, 0.61, 0.355, 1)",
+      }}
+    />
+  );
+}
+
+function PageContent({ audioEnabled }: { audioEnabled: boolean }) {
+  return (
     <>
-      {/* Smooth background crossfade — fixed behind everything, theme-aware */}
-      <div
-        className="fixed inset-0 -z-10"
-        style={{
-          backgroundColor: bgMap[activeSection] ?? bgMap.hero,
-          transition: "background-color 0.9s cubic-bezier(0.215, 0.61, 0.355, 1)",
-        }}
-      />
+      <SectionBackground />
 
       <AudioController isEnabled={audioEnabled} />
 

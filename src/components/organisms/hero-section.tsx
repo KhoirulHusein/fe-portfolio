@@ -38,6 +38,7 @@ export default function HeroSection() {
     let targetX = 50, targetY = 50;
     let currentX = 50, currentY = 50;
     let mobileTime = 0;
+    let lastGradient = "";
 
     const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
@@ -76,8 +77,11 @@ export default function HeroSection() {
           cx = currentX;
           cy = currentY;
         }
-        if (spotlightRef.current) {
-          spotlightRef.current.style.background = buildGradient(cx, cy);
+        // Once settled the string stops changing — skip the full-screen repaint
+        const gradient = buildGradient(cx, cy);
+        if (spotlightRef.current && gradient !== lastGradient) {
+          spotlightRef.current.style.background = gradient;
+          lastGradient = gradient;
         }
       }
 

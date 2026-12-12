@@ -2,6 +2,7 @@
 
 import { useRef, useMemo, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useInView } from "motion/react";
 import { useTheme } from "next-themes";
 import * as THREE from "three";
 
@@ -99,6 +100,8 @@ function Particles({ mouse, color }: ParticlesProps) {
 
 export function HeroCanvas() {
   const mouse = useRef({ x: 0, y: 0 });
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrapperRef);
   const { resolvedTheme } = useTheme();
 
   // dark: warm white particles; light: warm black particles
@@ -113,8 +116,9 @@ export function HeroCanvas() {
   }, []);
 
   return (
-    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div ref={wrapperRef} className="absolute inset-0 pointer-events-none" aria-hidden="true">
       <Canvas
+        frameloop={inView ? "always" : "never"}
         camera={{ position: [0, 0, 8], fov: 60 }}
         gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
         dpr={[1, 1.5]}
