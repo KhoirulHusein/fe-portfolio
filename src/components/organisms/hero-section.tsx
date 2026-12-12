@@ -38,6 +38,7 @@ export default function HeroSection() {
     let targetX = 50, targetY = 50;
     let currentX = 50, currentY = 50;
     let mobileTime = 0;
+    let lastGradient = "";
 
     const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
@@ -76,8 +77,11 @@ export default function HeroSection() {
           cx = currentX;
           cy = currentY;
         }
-        if (spotlightRef.current) {
-          spotlightRef.current.style.background = buildGradient(cx, cy);
+        // Once settled the string stops changing — skip the full-screen repaint
+        const gradient = buildGradient(cx, cy);
+        if (spotlightRef.current && gradient !== lastGradient) {
+          spotlightRef.current.style.background = gradient;
+          lastGradient = gradient;
         }
       }
 
@@ -141,7 +145,7 @@ export default function HeroSection() {
           style={{ fontFamily: "var(--font-instrument-sans)" }}
           {...fadeUp(0.1)}
         >
-          <span>Frontend Developer</span>
+          <span>Full-Stack Developer</span>
           <span className="flex items-center gap-2">
             <Diamond size={7} className="text-accent animate-pulse" />
             Open to Offers
@@ -184,9 +188,9 @@ export default function HeroSection() {
                 className="text-base md:text-lg text-muted-foreground max-w-sm leading-relaxed"
                 style={{ fontFamily: "var(--font-instrument-sans)" }}
               >
-                Crafting interfaces that are{" "}
+                Building web products that are{" "}
                 <span className="text-foreground">thoughtful, fast,</span>{" "}
-                and impossible to forget.
+                and easy to use.
               </p>
 
               {/* CTAs */}
@@ -220,9 +224,9 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Bottom row */}
+        {/* Bottom row — right padding keeps "Scroll" clear of the fixed audio button */}
         <motion.div
-          className="flex items-center justify-between text-xs tracking-widest uppercase text-muted-foreground"
+          className="flex items-center justify-between pr-16 2xl:pr-0 text-xs tracking-widest uppercase text-muted-foreground"
           style={{ fontFamily: "var(--font-instrument-sans)" }}
           {...fadeUp(1.2)}
         >

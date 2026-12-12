@@ -1,7 +1,10 @@
 "use client";
+import Image from "next/image";
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
+
+const MotionImage = motion.create(Image);
 
 type Card = {
   id: number;
@@ -60,14 +63,12 @@ export const LayoutGrid = ({ cards }: { cards: Card[] }) => {
 
 const ImageComponent = ({ card }: { card: Card }) => {
   return (
-    <motion.img
+    <MotionImage
       layoutId={`image-${card.id}-image`}
       src={card.thumbnail}
-      height="500"
-      width="500"
-      className={cn(
-        "object-cover object-center absolute inset-0 h-full w-full transition duration-200"
-      )}
+      fill
+      sizes="(max-width: 768px) 100vw, 560px"
+      className="object-cover object-center transition duration-200"
       alt="thumbnail"
     />
   );

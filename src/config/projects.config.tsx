@@ -18,10 +18,14 @@ export interface ProjectCard {
   description: string;
   title: string;
   src: string;
+  /** Silent looping .mp4 (16:9) for the detail page header — `src` shows until it loads */
+  video?: string;
   ctaText: string;
   ctaLink: string;
   tech?: string[];
   year?: string;
+  /** Key capabilities, shown as a grid above the story — put the most important first */
+  highlights?: { title: string; text: string }[];
   /** Rich storytelling: alternating text + chaos image grids */
   story?: StorySection[];
   /** Simple prose fallback — used when story is not defined */
@@ -121,11 +125,38 @@ export const projectCards: ProjectCard[] = [
     id: "upconnect",
     description: "Universitas Pancasila",
     title: "Upconnect — Alumni Network",
-    src: "/actionItem/upconnect/landing_page_en.png",
+    src: "/actionItem/upconnect/landing_en.png",
+    video: "/actionItem/upconnect/demo.mp4",
     ctaText: "Visit",
     ctaLink: "https://upconnect.univpancasila.ac.id",
     tech: ["React Router v7", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Prisma", "PostgreSQL", "Docker"],
     year: "2025-2026",
+    highlights: [
+      {
+        title: "Academic system integration",
+        text: "Graduate records sync from the university's academic system every night. Edits alumni make to their own profile are never overwritten, and a sync can be rolled back.",
+      },
+      {
+        title: "One login for campus services",
+        text: "Upconnect is the OAuth 2.0 provider. Alumni use one account for Tracer Study and Career Services.",
+      },
+      {
+        title: "Verified alumni",
+        text: "Identity is confirmed with campus records, documents, or a fellow graduate who vouches. Contact details stay locked until then.",
+      },
+      {
+        title: "Alumni job board",
+        text: "Alumni hire alumni. Verified members post openings and staff review them before they go live.",
+      },
+      {
+        title: "Personal data protection",
+        text: "Phone numbers and birth details are masked for staff. Every reveal, and every share with another system, is written to an audit log.",
+      },
+      {
+        title: "Alumni data API",
+        text: "Other campus systems read alumni and job data with API keys limited to the access they were granted.",
+      },
+    ],
     story: [
       {
         // Beat 1 — The platform and the OAuth problem
@@ -138,65 +169,201 @@ export const projectCards: ProjectCard[] = [
               nowhere to go.
             </p>
             <p>
-              Upconnect is the platform that changed that. Alumni can build profiles, browse job
-              postings, register for events, and reconnect with the university community.
+              Upconnect is the platform that changed that. Alumni can build a verified profile, find
+              old classmates, browse job postings, and register for events. Staff run verification,
+              news, events, and email campaigns from the same place.
             </p>
             <p>
-              But the university also had a separate Tracer Study platform with its own login.
-              Alumni filling out a graduate survey had to create yet another account for a system
-              they would use once. The fix was to make Upconnect the OAuth provider: one login,
-              valid across both platforms. Alumni authenticate through Upconnect and move into
-              Tracer Study without any friction. The survey completion rate went up. The extra
-              account went away.
-            </p>
-          </>
-        ),
-      },
-      {
-        images: [
-          { src: "/actionItem/upconnect/landing_page_id.png", alt: "Upconnect landing page", caption: "Landing page" },
-          { src: "/actionItem/upconnect/oauth_upconnect.png", alt: "OAuth login", caption: "University SSO — one login across platforms" },
-        ],
-      },
-      {
-        // Beat 2 — The data problem: 50k records, most unusable
-        text: () => (
-          <>
-            <p>
-              Building the alumni directory meant working with the university&apos;s internal
-              academic system, which held 50,000+ student records. The problem was the data itself.
-              Most records were incomplete, missing faculties, blank graduation years, inconsistent
-              field formats. You cannot build a meaningful network on top of data you cannot trust.
-            </p>
-            <p>
-              The first real work was cleaning. Records without sufficient completeness were dropped,
-              bringing the working dataset down to 27,000+ alumni. Smaller, but reliable. That
-              distinction matters more than the bigger number.
+              But the university also had separate platforms, each with its own login. Alumni
+              filling out a graduate survey had to create yet another account for a system they
+              would use once. The fix was to make Upconnect the{" "}
+              <strong>OAuth provider for the campus</strong>. It started with{" "}
+              <strong>Tracer Study</strong> and now covers <strong>Career Services</strong> too.
+              Alumni sign in through Upconnect, approve what gets shared, and continue without
+              filling in their details again. The survey completion rate went up. The extra
+              accounts went away.
             </p>
           </>
         ),
       },
       {
         images: [
-          { src: "/actionItem/upconnect/alumni_network.png", alt: "Alumni network", caption: "Alumni directory" },
-          { src: "/actionItem/upconnect/career_center.png", alt: "Career center", caption: "Career center and job board" },
+          { src: "/actionItem/upconnect/landing_id.png", alt: "Upconnect landing page", caption: "Landing page" },
+          { src: "/actionItem/upconnect/sso_clients.png", alt: "Apps connected to Upconnect single sign-on", caption: "University SSO — one login across platforms" },
         ],
       },
       {
-        // Beat 3 — The scoring problem: 27k names is still a phonebook
+        // Beat 2 — Academic system integration: 50k records, many incomplete
         text: () => (
           <>
             <p>
-              Even with clean data, showing alumni a list of 27,000 names solves nothing. The
+              The hardest part was the <strong>integration with the university&apos;s academic
+              system</strong>, which held 50,000+ student records. The problem was the data itself:
+              missing faculties, blank graduation years, inconsistent formats, and the same person
+              recorded more than once. You cannot build a meaningful network on top of data you
+              cannot trust.
+            </p>
+            <p>
+              So the sync does more than copy. It takes graduates only, repairs broken dates and
+              phone numbers, and matches each record to an existing account before creating a new
+              one. The result is a working dataset of 30,000+ alumni.
+            </p>
+            <p>
+              It now runs <strong>every night without anyone touching it</strong>. The academic
+              system stays the source for faculty, program, and graduation year, so a correction
+              there shows up in Upconnect the next day. Everything alumni write about themselves
+              stays theirs. Each change is recorded, so a bad sync can be reversed.
+            </p>
+          </>
+        ),
+      },
+      {
+        images: [
+          { src: "/actionItem/upconnect/network.png", alt: "Alumni network", caption: "Alumni directory" },
+          { src: "/actionItem/upconnect/jobs_board.png", alt: "Career center", caption: "Career center and job board" },
+        ],
+      },
+      {
+        // Beat 3 — The relevance problem: 30k names is still a phonebook
+        text: () => (
+          <>
+            <p>
+              Even with clean data, showing alumni a list of 30,000 names solves nothing. The
               problem shifted from data quality to relevance: how do you surface the right
               connections without asking people to search through strangers?
             </p>
             <p>
-              The answer was a Weighted Scoring system. Each connection suggestion is ranked by
-              signals pulled from the cleaned dataset: faculty, major, graduation year, industry,
-              and current role. Each factor carries a different weight based on how well it
-              predicts a meaningful professional relationship. The result is a recommendation
-              feed that feels personal, built on data that was worth building on.
+              The answer was a <strong>weighted scoring system</strong>. Each suggestion is ranked
+              by what two people share: the same employer counts most, then a close class year, then
+              the same faculty. Alumni also see why someone was suggested, so a name on the list
+              comes with a reason to connect.
+            </p>
+          </>
+        ),
+      },
+      {
+        // Beat 4 — Trust: personal data under UU PDP
+        text: () => (
+          <>
+            <p>
+              Holding this much personal data comes with a duty. Indonesia&apos;s personal data
+              protection law expects an institution to know who accessed what, and when.
+            </p>
+            <p>
+              Upconnect keeps a <strong>personal data audit log</strong>. Staff see masked values by
+              default, and revealing one is recorded first. The same applies when Tracer Study,
+              Career Services, or an API key receives alumni data. If the log cannot be written,
+              the data is not sent.
+            </p>
+          </>
+        ),
+      },
+    ],
+  },
+
+  // ── LPIP ──────────────────────────────────────────────────────
+  {
+    id: "lpip",
+    description: "Universitas Pancasila",
+    title: "LPIP — Institute Profile",
+    src: "/actionItem/lpip/landing.png",
+    video: "/actionItem/lpip/demo.mp4",
+    ctaText: "Visit",
+    ctaLink: "https://lpip.univpancasila.ac.id/en",
+    tech: ["Laravel", "Filament", "Alpine.js", "Tailwind CSS v4", "GSAP", "MySQL", "Redis"],
+    year: "2026",
+    highlights: [
+      {
+        title: "Campus single sign-on",
+        text: "Students and lecturers sign in with the university accounts they already have. No new password to remember.",
+      },
+      {
+        title: "Student work archive",
+        text: "Essays, policy briefs, infographics, campaign videos, and social projects, searchable by course, category, and year.",
+      },
+      {
+        title: "Review before publishing",
+        text: "Student submissions wait for approval. If a student edits a work, it goes back for review.",
+      },
+      {
+        title: "Journals on autopilot",
+        text: "Articles from the university's journals are collected every week and link straight to the full text.",
+      },
+      {
+        title: "Two languages",
+        text: "Every page has an Indonesian and an English address. Missing translations fall back to Indonesian with a clear notice.",
+      },
+      {
+        title: "Run by the institute",
+        text: "Staff build pages from content blocks, import student work in bulk, and manage navigation without a developer.",
+      },
+    ],
+    story: [
+      {
+        // Beat 1 — An institute site that also has to be evidence
+        text: () => (
+          <>
+            <p>
+              LPIP is the institute at Universitas Pancasila that looks after how Pancasila is taught
+              and practised on campus. It needed an official website: its history, its vision and
+              mission, its activities.
+            </p>
+            <p>
+              A profile site alone would have been simple. But every semester, students in three
+              courses produce essays, posters, videos, and social projects, and that work had no
+              public home. The university&apos;s quality assurance office asked for it to be published.
+            </p>
+            <p>
+              So the site does two jobs. It introduces the institute, and it is a{" "}
+              <strong>public archive of student work</strong> that accreditation assessors can open
+              as evidence of what happens in class.
+            </p>
+          </>
+        ),
+      },
+      {
+        images: [
+          { src: "/actionItem/lpip/about.png", alt: "Introduction to LPIP on the home page", caption: "What LPIP is, and who it is for" },
+          { src: "/actionItem/lpip/login.png", alt: "LPIP sign-in page with student and lecturer options", caption: "Sign in with a campus account" },
+        ],
+      },
+      {
+        // Beat 2 — Getting work in without creating more admin
+        text: () => (
+          <>
+            <p>
+              An archive is only useful if people add to it, and nobody wants another account. LPIP
+              connects to <strong>two campus login systems</strong>, one for students and one for
+              lecturers. Students submit their own work, and lecturers see the work from their own
+              classes.
+            </p>
+            <p>
+              Nothing a student submits is public right away. Each work waits for approval, and
+              editing it sends it back for review. For a full semester at once, staff can import a
+              spreadsheet instead of filling in forms one by one.
+            </p>
+          </>
+        ),
+      },
+      {
+        images: [
+          { src: "/actionItem/lpip/journal.png", alt: "LPIP journal listing", caption: "Journal articles, collected automatically" },
+          { src: "/actionItem/lpip/landing_id.png", alt: "LPIP home page in Indonesian", caption: "The same site in Indonesian" },
+        ],
+      },
+      {
+        // Beat 3 — Content that keeps itself current
+        text: () => (
+          <>
+            <p>
+              Institute staff look after the content, so the parts that can update themselves do.{" "}
+              <strong>Journal articles are collected every week</strong>, and open campus surveys are
+              checked every hour.
+            </p>
+            <p>
+              The design follows the same idea as the archive. The patterned grid on the home page is
+              made of cells, and every student work fills one. Even the 404 page keeps to it:
+              &ldquo;This cell is empty.&rdquo;
             </p>
           </>
         ),

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import HeroSection from "@/components/organisms/hero-section";
 import AboutSection from "@/components/organisms/about-section";
 import ProjectsSection from "@/components/organisms/projects-section";
@@ -28,7 +27,8 @@ const SECTION_BG_LIGHT: Record<string, string> = {
   contact: "hsl(45, 12%, 92%)",
 };
 
-function PageContent({ audioEnabled }: { audioEnabled: boolean }) {
+// Own component so a section change re-renders this div, not the whole page
+function SectionBackground() {
   const activeSection  = useActiveSection();
   const { resolvedTheme } = useTheme();
 
@@ -36,17 +36,22 @@ function PageContent({ audioEnabled }: { audioEnabled: boolean }) {
   const bgMap = resolvedTheme === "light" ? SECTION_BG_LIGHT : SECTION_BG_DARK;
 
   return (
-    <>
-      {/* Smooth background crossfade — fixed behind everything, theme-aware */}
-      <div
-        className="fixed inset-0 -z-10"
-        style={{
-          backgroundColor: bgMap[activeSection] ?? bgMap.hero,
-          transition: "background-color 0.9s cubic-bezier(0.215, 0.61, 0.355, 1)",
-        }}
-      />
+    <div
+      className="fixed inset-0 -z-10"
+      style={{
+        backgroundColor: bgMap[activeSection] ?? bgMap.hero,
+        transition: "background-color 0.9s cubic-bezier(0.215, 0.61, 0.355, 1)",
+      }}
+    />
+  );
+}
 
-      <AudioController isEnabled={audioEnabled} />
+function PageContent() {
+  return (
+    <>
+      <SectionBackground />
+
+      <AudioController />
 
       {/* Counter on LEFT — audio button stays on right, no overlap */}
       <SectionCounter />
@@ -64,12 +69,10 @@ function PageContent({ audioEnabled }: { audioEnabled: boolean }) {
 }
 
 export default function Home() {
-  const [audioEnabled, setAudioEnabled] = useState(false);
-
   return (
     <LenisProvider>
-      <PageLoader onAudioChoice={(withAudio) => setAudioEnabled(withAudio)} />
-      <PageContent audioEnabled={audioEnabled} />
+      <PageLoader />
+      <PageContent />
     </LenisProvider>
   );
 }

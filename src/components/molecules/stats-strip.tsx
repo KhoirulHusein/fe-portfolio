@@ -5,9 +5,9 @@ import { motion, useInView } from "motion/react";
 import { Diamond } from "@/components/atoms/diamond";
 
 const STATS = [
-  { value: "1+",          label: "Year of experience" },
+  { value: "2+",          label: "Years of experience" },
   { value: "E2E",         label: "Architecture to delivery" },
-  { value: "Enterprise",  label: "Dashboard systems" },
+  { value: "Enterprise",  label: "Systems & integrations" },
   { value: "Open",        label: "To the right offer" },
 ];
 

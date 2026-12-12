@@ -49,6 +49,7 @@ export function CustomCursor() {
     <>
       {/* Outer ring — spring lag */}
       <motion.div
+        data-custom-cursor
         className="fixed top-0 left-0 pointer-events-none z-999998 hidden md:block"
         style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
       >

@@ -4,10 +4,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { AudioManager } from "@/lib/audio-manager";
 
-interface PageLoaderProps {
-  onAudioChoice?: (withAudio: boolean) => void;
-}
-
 const AUDIO_PREF_KEY = "portfolio-audio-preference";
 
 function getAudioPref(): "with" | "silent" | null {
@@ -29,14 +25,17 @@ function setAudioPref(pref: "with" | "silent") {
   }
 }
 
-export function PageLoader({ onAudioChoice }: PageLoaderProps) {
+export function PageLoader() {
   const [isLoading, setIsLoading] = useState(true);
   const [isRevealing, setIsRevealing] = useState(false);
   const [showEntryGate, setShowEntryGate] = useState(false);
   const [progress, setProgress] = useState(0);
 
   const triggerReveal = () => {
-    window.scrollTo(0, 0);
+    // Honour /#project style links, otherwise start at the top
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
     setIsRevealing(true);
     setTimeout(() => {
       setIsLoading(false);
@@ -47,13 +46,11 @@ export function PageLoader({ onAudioChoice }: PageLoaderProps) {
   const handleEnterWithAudio = () => {
     setAudioPref("with");
     AudioManager.fadeIn();
-    onAudioChoice?.(true);
     triggerReveal();
   };
 
   const handleEnterSilently = () => {
     setAudioPref("silent");
-    onAudioChoice?.(false);
     triggerReveal();
   };
 
@@ -88,21 +85,17 @@ export function PageLoader({ onAudioChoice }: PageLoaderProps) {
               .then(() => {
                 // Autoplay succeeded
                 AudioManager.fadeIn();
-                onAudioChoice?.(true);
                 triggerReveal();
               })
               .catch(() => {
-                // Autoplay blocked — fall back to silent, reset pref so gate shows next time
-                setAudioPref("silent");
-                onAudioChoice?.(false);
+                // Autoplay blocked — enter silently but keep the preference;
+                // the audio button can still start it
                 triggerReveal();
               });
           } else {
-            onAudioChoice?.(false);
             triggerReveal();
           }
         } else if (saved === "silent") {
-          onAudioChoice?.(false);
           triggerReveal();
         } else {
           // No preference yet — show the gate

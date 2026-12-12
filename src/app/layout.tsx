@@ -37,15 +37,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default:  "Khoirul Husein — Frontend Developer",
+    default:  "Khoirul Husein — Full-Stack Developer",
     template: "%s | Khoirul Husein",
   },
   description:
-    "Frontend developer based in Bekasi, Indonesia. Building enterprise dashboard systems at Universitas Pancasila — from architecture to delivery. Open to the right opportunity.",
+    "Full-stack developer based in Bekasi, Indonesia. Building and maintaining web platforms at Universitas Pancasila, from public websites to internal systems. Open to the right opportunity.",
 
   keywords: [
     "Khoirul Husein",
-    "Frontend Developer",
+    "Full-Stack Developer",
+    "Laravel Developer",
     "React Developer",
     "Next.js Developer",
     "TypeScript",
@@ -81,22 +82,22 @@ export const metadata: Metadata = {
     locale:      "en_US",
     url:         BASE_URL,
     siteName:    "Khoirul Husein — Portfolio",
-    title:       "Khoirul Husein — Frontend Developer",
-    description: "Frontend developer based in Bekasi, Indonesia. Building enterprise dashboard systems at Universitas Pancasila — from architecture to delivery.",
+    title:       "Khoirul Husein — Full-Stack Developer",
+    description: "Full-stack developer based in Bekasi, Indonesia. Building and maintaining web platforms at Universitas Pancasila, from public websites to internal systems.",
     images: [
       {
         url:    "/actionItem/irul.webp",
         width:  1200,
         height: 630,
-        alt:    "Khoirul Husein — Frontend Developer",
+        alt:    "Khoirul Husein — Full-Stack Developer",
       },
     ],
   },
 
   twitter: {
     card:        "summary_large_image",
-    title:       "Khoirul Husein — Frontend Developer",
-    description: "Frontend developer based in Bekasi, Indonesia. Building enterprise dashboard systems — from architecture to delivery.",
+    title:       "Khoirul Husein — Full-Stack Developer",
+    description: "Full-stack developer based in Bekasi, Indonesia. Building and maintaining web platforms at Universitas Pancasila, from public websites to internal systems.",
     images:      ["/actionItem/irul.webp"],
     creator:     "@khoirulhusein",
   },
@@ -124,7 +125,7 @@ export default function RootLayout({
               name: "Khoirul Husein",
               url: BASE_URL,
               image: `${BASE_URL}/actionItem/irul.webp`,
-              jobTitle: "Frontend Developer",
+              jobTitle: "Full-Stack Developer",
               worksFor: {
                 "@type": "Organization",
                 name: "Universitas Pancasila",

@@ -257,10 +257,17 @@ export const MobileNavToggle = ({
   isOpen: boolean;
   onClick: () => void;
 }) => {
-  return isOpen ? (
-    <IconX className="text-foreground" onClick={onClick} />
-  ) : (
-    <IconMenu2 className="text-foreground" onClick={onClick} />
+  const Icon = isOpen ? IconX : IconMenu2;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={isOpen ? "Close menu" : "Open menu"}
+      aria-expanded={isOpen}
+      className="flex h-9 w-9 items-center justify-center text-foreground"
+    >
+      <Icon />
+    </button>
   );
 };
 

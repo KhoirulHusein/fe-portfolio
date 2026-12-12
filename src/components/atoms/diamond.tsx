@@ -24,8 +24,8 @@ export function Diamond({ className, size = 10 }: DiamondProps) {
       aria-hidden="true"
     >
       <rect
-        x="5"
-        y="0"
+        x="1.465"
+        y="1.465"
         width="7.07"
         height="7.07"
         transform="rotate(45 5 5)"

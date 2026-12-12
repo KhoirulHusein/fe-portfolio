@@ -59,16 +59,24 @@ export default function AboutSection() {
                 className="text-base text-muted-foreground leading-relaxed max-w-md"
                 style={{ fontFamily: "var(--font-instrument-sans)" }}
               >
-                Frontend developer based in Bekasi, Indonesia. Currently building
-                enterprise dashboard systems at Universitas Pancasila — owning
-                everything from architecture to delivery.
+                Full-stack developer based in Bekasi, Indonesia. I build and
+                maintain web platforms at Universitas Pancasila, from public websites
+                to internal systems.
               </p>
 
               <p
                 className="mt-4 text-base text-muted-foreground leading-relaxed max-w-md"
                 style={{ fontFamily: "var(--font-instrument-sans)" }}
               >
-                Not actively looking — but open to the right opportunity.
+                I work across the whole product: interface, backend, and the campus
+                systems they connect to.
+              </p>
+
+              <p
+                className="mt-4 text-base text-muted-foreground leading-relaxed max-w-md"
+                style={{ fontFamily: "var(--font-instrument-sans)" }}
+              >
+                Not actively looking, but open to the right opportunity.
               </p>
             </div>
 
