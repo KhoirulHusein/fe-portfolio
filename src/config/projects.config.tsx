@@ -261,6 +261,116 @@ export const projectCards: ProjectCard[] = [
     ],
   },
 
+  // ── LPIP ──────────────────────────────────────────────────────
+  {
+    id: "lpip",
+    description: "Universitas Pancasila",
+    title: "LPIP — Institute Profile",
+    src: "/actionItem/lpip/landing.png",
+    video: "/actionItem/lpip/demo.mp4",
+    ctaText: "Visit",
+    ctaLink: "https://lpip.univpancasila.ac.id/en",
+    tech: ["Laravel", "Filament", "Alpine.js", "Tailwind CSS v4", "GSAP", "MySQL", "Redis"],
+    year: "2026",
+    highlights: [
+      {
+        title: "Campus single sign-on",
+        text: "Students and lecturers sign in with the university accounts they already have. No new password to remember.",
+      },
+      {
+        title: "Student work archive",
+        text: "Essays, policy briefs, infographics, campaign videos, and social projects, searchable by course, category, and year.",
+      },
+      {
+        title: "Review before publishing",
+        text: "Student submissions wait for approval. If a student edits a work, it goes back for review.",
+      },
+      {
+        title: "Journals on autopilot",
+        text: "Articles from the university's journals are collected every week and link straight to the full text.",
+      },
+      {
+        title: "Two languages",
+        text: "Every page has an Indonesian and an English address. Missing translations fall back to Indonesian with a clear notice.",
+      },
+      {
+        title: "Run by the institute",
+        text: "Staff build pages from content blocks, import student work in bulk, and manage navigation without a developer.",
+      },
+    ],
+    story: [
+      {
+        // Beat 1 — An institute site that also has to be evidence
+        text: () => (
+          <>
+            <p>
+              LPIP is the institute at Universitas Pancasila that looks after how Pancasila is taught
+              and practised on campus. It needed an official website: its history, its vision and
+              mission, its activities.
+            </p>
+            <p>
+              A profile site alone would have been simple. But every semester, students in three
+              courses produce essays, posters, videos, and social projects, and that work had no
+              public home. The university&apos;s quality assurance office asked for it to be published.
+            </p>
+            <p>
+              So the site does two jobs. It introduces the institute, and it is a{" "}
+              <strong>public archive of student work</strong> that accreditation assessors can open
+              as evidence of what happens in class.
+            </p>
+          </>
+        ),
+      },
+      {
+        images: [
+          { src: "/actionItem/lpip/about.png", alt: "Introduction to LPIP on the home page", caption: "What LPIP is, and who it is for" },
+          { src: "/actionItem/lpip/login.png", alt: "LPIP sign-in page with student and lecturer options", caption: "Sign in with a campus account" },
+        ],
+      },
+      {
+        // Beat 2 — Getting work in without creating more admin
+        text: () => (
+          <>
+            <p>
+              An archive is only useful if people add to it, and nobody wants another account. LPIP
+              connects to <strong>two campus login systems</strong>, one for students and one for
+              lecturers. Students submit their own work, and lecturers see the work from their own
+              classes.
+            </p>
+            <p>
+              Nothing a student submits is public right away. Each work waits for approval, and
+              editing it sends it back for review. For a full semester at once, staff can import a
+              spreadsheet instead of filling in forms one by one.
+            </p>
+          </>
+        ),
+      },
+      {
+        images: [
+          { src: "/actionItem/lpip/journal.png", alt: "LPIP journal listing", caption: "Journal articles, collected automatically" },
+          { src: "/actionItem/lpip/landing_id.png", alt: "LPIP home page in Indonesian", caption: "The same site in Indonesian" },
+        ],
+      },
+      {
+        // Beat 3 — Content that keeps itself current
+        text: () => (
+          <>
+            <p>
+              Institute staff look after the content, so the parts that can update themselves do.{" "}
+              <strong>Journal articles are collected every week</strong>, and open campus surveys are
+              checked every hour.
+            </p>
+            <p>
+              The design follows the same idea as the archive. The patterned grid on the home page is
+              made of cells, and every student work fills one. Even the 404 page keeps to it:
+              &ldquo;This cell is empty.&rdquo;
+            </p>
+          </>
+        ),
+      },
+    ],
+  },
+
   // ── SIAMI ─────────────────────────────────────────────────────
   {
     id: "siami-project",
