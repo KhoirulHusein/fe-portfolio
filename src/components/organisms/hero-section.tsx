@@ -145,7 +145,7 @@ export default function HeroSection() {
           style={{ fontFamily: "var(--font-instrument-sans)" }}
           {...fadeUp(0.1)}
         >
-          <span>Frontend Developer</span>
+          <span>Full-Stack Developer</span>
           <span className="flex items-center gap-2">
             <Diamond size={7} className="text-accent animate-pulse" />
             Open to Offers
@@ -188,9 +188,9 @@ export default function HeroSection() {
                 className="text-base md:text-lg text-muted-foreground max-w-sm leading-relaxed"
                 style={{ fontFamily: "var(--font-instrument-sans)" }}
               >
-                Crafting interfaces that are{" "}
+                Building web products that are{" "}
                 <span className="text-foreground">thoughtful, fast,</span>{" "}
-                and impossible to forget.
+                and easy to use.
               </p>
 
               {/* CTAs */}

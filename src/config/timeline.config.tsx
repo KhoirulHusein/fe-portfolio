@@ -31,15 +31,23 @@ export const timelineData: TimelineEntry[] = [
         <ul className="space-y-3" style={{ fontFamily: "var(--font-instrument-sans)" }}>
           <li className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
             <span className="text-foreground mt-0.5 shrink-0 font-mono text-xs">—</span>
-            <span>Architected Internal Quality Audit Dashboard handling complex workflows and automated reporting, <span className="text-foreground font-medium">reducing manual workload by 40%+.</span></span>
+            <span>Build and maintain <span className="text-foreground font-medium">three university platforms</span> across frontend, backend, and integrations: SIAMI, Upconnect, and LPIP.</span>
           </li>
           <li className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
             <span className="text-foreground mt-0.5 shrink-0 font-mono text-xs">—</span>
-            <span>Worked closely with <span className="text-foreground font-medium">15+ academic stakeholders</span> to translate requirements into iterative releases, driving a <span className="text-foreground font-medium">30% increase in system adoption.</span></span>
+            <span><span className="text-foreground font-medium">SIAMI:</span> internal quality audits in one dashboard, from findings to automated reports, <span className="text-foreground font-medium">reducing manual workload by 40%+.</span></span>
           </li>
           <li className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
             <span className="text-foreground mt-0.5 shrink-0 font-mono text-xs">—</span>
-            <span>Integrated multiple academic data sources to ensure consistent, synchronized audit and reporting workflows.</span>
+            <span><span className="text-foreground font-medium">Upconnect:</span> an alumni network that syncs with the academic system every night and provides <span className="text-foreground font-medium">one login for Tracer Study and Career Services.</span></span>
+          </li>
+          <li className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
+            <span className="text-foreground mt-0.5 shrink-0 font-mono text-xs">—</span>
+            <span><span className="text-foreground font-medium">LPIP:</span> a bilingual institute website and student work archive, with <span className="text-foreground font-medium">campus sign-in for students and lecturers.</span></span>
+          </li>
+          <li className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
+            <span className="text-foreground mt-0.5 shrink-0 font-mono text-xs">—</span>
+            <span>Worked closely with <span className="text-foreground font-medium">15+ academic stakeholders</span> to turn requirements into iterative releases, driving a <span className="text-foreground font-medium">30% increase in system adoption.</span></span>
           </li>
         </ul>
       </div>

@@ -10,13 +10,13 @@ export const universityCards: GalleryCard[] = [
     id: 1,
     content: "",
     className: "md:col-span-2 bg-center bg-cover",
-    thumbnail: "/up/photo1.jpg",
+    thumbnail: "/up/dies-natalis-60.webp",
   },
   {
     id: 2,
     content: "",
     className: "col-span-1",
-    thumbnail: "/up/photo2.jpg",
+    thumbnail: "/up/photo1.jpg",
   },
   {
     id: 3,
@@ -28,7 +28,7 @@ export const universityCards: GalleryCard[] = [
     id: 4,
     content: "",
     className: "md:col-span-2",
-    thumbnail: "/up/photo4.jpg",
+    thumbnail: "/up/team-meeting.webp",
   },
 ];
 
