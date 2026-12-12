@@ -24,6 +24,8 @@ export interface ProjectCard {
   ctaLink: string;
   tech?: string[];
   year?: string;
+  /** Key capabilities, shown as a grid above the story — put the most important first */
+  highlights?: { title: string; text: string }[];
   /** Rich storytelling: alternating text + chaos image grids */
   story?: StorySection[];
   /** Simple prose fallback — used when story is not defined */
@@ -129,6 +131,32 @@ export const projectCards: ProjectCard[] = [
     ctaLink: "https://upconnect.univpancasila.ac.id",
     tech: ["React Router v7", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Prisma", "PostgreSQL", "Docker"],
     year: "2025-2026",
+    highlights: [
+      {
+        title: "Academic system integration",
+        text: "Graduate records sync from the university's academic system every night. Edits alumni make to their own profile are never overwritten, and a sync can be rolled back.",
+      },
+      {
+        title: "One login for campus services",
+        text: "Upconnect is the OAuth 2.0 provider. Alumni use one account for Tracer Study and Career Services.",
+      },
+      {
+        title: "Verified alumni",
+        text: "Identity is confirmed with campus records, documents, or a fellow graduate who vouches. Contact details stay locked until then.",
+      },
+      {
+        title: "Alumni job board",
+        text: "Alumni hire alumni. Verified members post openings and staff review them before they go live.",
+      },
+      {
+        title: "Personal data protection",
+        text: "Phone numbers and birth details are masked for staff. Every reveal, and every share with another system, is written to an audit log.",
+      },
+      {
+        title: "Alumni data API",
+        text: "Other campus systems read alumni and job data with API keys limited to the access they were granted.",
+      },
+    ],
     story: [
       {
         // Beat 1 — The platform and the OAuth problem
@@ -141,16 +169,19 @@ export const projectCards: ProjectCard[] = [
               nowhere to go.
             </p>
             <p>
-              Upconnect is the platform that changed that. Alumni can build profiles, browse job
-              postings, register for events, and reconnect with the university community.
+              Upconnect is the platform that changed that. Alumni can build a verified profile, find
+              old classmates, browse job postings, and register for events. Staff run verification,
+              news, events, and email campaigns from the same place.
             </p>
             <p>
-              But the university also had a separate Tracer Study platform with its own login.
-              Alumni filling out a graduate survey had to create yet another account for a system
-              they would use once. The fix was to make Upconnect the OAuth provider: one login,
-              valid across both platforms. Alumni authenticate through Upconnect and move into
-              Tracer Study without any friction. The survey completion rate went up. The extra
-              account went away.
+              But the university also had separate platforms, each with its own login. Alumni
+              filling out a graduate survey had to create yet another account for a system they
+              would use once. The fix was to make Upconnect the{" "}
+              <strong>OAuth provider for the campus</strong>. It started with{" "}
+              <strong>Tracer Study</strong> and now covers <strong>Career Services</strong> too.
+              Alumni sign in through Upconnect, approve what gets shared, and continue without
+              filling in their details again. The survey completion rate went up. The extra
+              accounts went away.
             </p>
           </>
         ),
@@ -158,23 +189,30 @@ export const projectCards: ProjectCard[] = [
       {
         images: [
           { src: "/actionItem/upconnect/landing_id.png", alt: "Upconnect landing page", caption: "Landing page" },
-          { src: "/actionItem/upconnect/sso_clients.png", alt: "OAuth login", caption: "University SSO — one login across platforms" },
+          { src: "/actionItem/upconnect/sso_clients.png", alt: "Apps connected to Upconnect single sign-on", caption: "University SSO — one login across platforms" },
         ],
       },
       {
-        // Beat 2 — The data problem: 50k records, most unusable
+        // Beat 2 — Academic system integration: 50k records, many incomplete
         text: () => (
           <>
             <p>
-              Building the alumni directory meant working with the university&apos;s internal
-              academic system, which held 50,000+ student records. The problem was the data itself.
-              Most records were incomplete, missing faculties, blank graduation years, inconsistent
-              field formats. You cannot build a meaningful network on top of data you cannot trust.
+              The hardest part was the <strong>integration with the university&apos;s academic
+              system</strong>, which held 50,000+ student records. The problem was the data itself:
+              missing faculties, blank graduation years, inconsistent formats, and the same person
+              recorded more than once. You cannot build a meaningful network on top of data you
+              cannot trust.
             </p>
             <p>
-              The first real work was cleaning. Records without sufficient completeness were dropped,
-              bringing the working dataset down to 30,000+ alumni. Smaller, but reliable. That
-              distinction matters more than the bigger number.
+              So the sync does more than copy. It takes graduates only, repairs broken dates and
+              phone numbers, and matches each record to an existing account before creating a new
+              one. The result is a working dataset of 30,000+ alumni.
+            </p>
+            <p>
+              It now runs <strong>every night without anyone touching it</strong>. The academic
+              system stays the source for faculty, program, and graduation year, so a correction
+              there shows up in Upconnect the next day. Everything alumni write about themselves
+              stays theirs. Each change is recorded, so a bad sync can be reversed.
             </p>
           </>
         ),
@@ -186,7 +224,7 @@ export const projectCards: ProjectCard[] = [
         ],
       },
       {
-        // Beat 3 — The scoring problem: 27k names is still a phonebook
+        // Beat 3 — The relevance problem: 30k names is still a phonebook
         text: () => (
           <>
             <p>
@@ -195,11 +233,27 @@ export const projectCards: ProjectCard[] = [
               connections without asking people to search through strangers?
             </p>
             <p>
-              The answer was a Weighted Scoring system. Each connection suggestion is ranked by
-              signals pulled from the cleaned dataset: faculty, major, graduation year, industry,
-              and current role. Each factor carries a different weight based on how well it
-              predicts a meaningful professional relationship. The result is a recommendation
-              feed that feels personal, built on data that was worth building on.
+              The answer was a <strong>weighted scoring system</strong>. Each suggestion is ranked
+              by what two people share: the same employer counts most, then a close class year, then
+              the same faculty. Alumni also see why someone was suggested, so a name on the list
+              comes with a reason to connect.
+            </p>
+          </>
+        ),
+      },
+      {
+        // Beat 4 — Trust: personal data under UU PDP
+        text: () => (
+          <>
+            <p>
+              Holding this much personal data comes with a duty. Indonesia&apos;s personal data
+              protection law expects an institution to know who accessed what, and when.
+            </p>
+            <p>
+              Upconnect keeps a <strong>personal data audit log</strong>. Staff see masked values by
+              default, and revealing one is recorded first. The same applies when Tracer Study,
+              Career Services, or an API key receives alumni data. If the log cannot be written,
+              the data is not sent.
             </p>
           </>
         ),

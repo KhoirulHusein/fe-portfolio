@@ -79,7 +79,7 @@ function StoryFlow({ sections }: { sections: StorySection[] }) {
 
                 <div
                   className={cn(
-                    "text-base md:text-[1.0625rem] leading-[1.85] text-foreground/80 space-y-6",
+                    "text-base md:text-[1.0625rem] leading-[1.85] text-foreground/80 space-y-6 [&_strong]:text-foreground",
                     // Drop cap on first paragraph of first text section
                     isFirstText && [
                       "[&>p:first-child::first-letter]:text-[3.5rem]",
@@ -332,6 +332,36 @@ export default function ProjectDetailPage() {
           </div>
         </div>
       </motion.div>
+
+      {/* ── Highlights ────────────────────────────── */}
+      {project.highlights && (
+        <section className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 pt-16 md:pt-20">
+          <h2
+            className="text-xs tracking-widest uppercase text-muted-foreground mb-6"
+            style={{ fontFamily: "var(--font-instrument-sans)" }}
+          >
+            Highlights
+          </h2>
+          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
+            {project.highlights.map((h) => (
+              <li key={h.title} className="bg-background p-6 md:p-8">
+                <h3
+                  className="text-xl font-black tracking-[-0.02em] leading-tight mb-3"
+                  style={{ fontFamily: "var(--font-fraunces)" }}
+                >
+                  {h.title}
+                </h3>
+                <p
+                  className="text-sm leading-relaxed text-muted-foreground"
+                  style={{ fontFamily: "var(--font-instrument-sans)" }}
+                >
+                  {h.text}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ── Story / Content ───────────────────────── */}
       {project.story ? (
