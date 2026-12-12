@@ -59,9 +59,9 @@ export default function AboutSection() {
                 className="text-base text-muted-foreground leading-relaxed max-w-md"
                 style={{ fontFamily: "var(--font-instrument-sans)" }}
               >
-                Full-stack developer based in Bekasi, Indonesia. I build web platforms
-                at Universitas Pancasila, from an alumni network to quality audits and
-                a public archive of student work.
+                Full-stack developer based in Bekasi, Indonesia. I build and
+                maintain web platforms at Universitas Pancasila, from public websites
+                to internal systems.
               </p>
 
               <p

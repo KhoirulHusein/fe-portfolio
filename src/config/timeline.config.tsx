@@ -31,7 +31,7 @@ export const timelineData: TimelineEntry[] = [
         <ul className="space-y-3" style={{ fontFamily: "var(--font-instrument-sans)" }}>
           <li className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
             <span className="text-foreground mt-0.5 shrink-0 font-mono text-xs">—</span>
-            <span>Build and maintain <span className="text-foreground font-medium">three university platforms</span> across frontend, backend, and integrations: SIAMI, Upconnect, and LPIP.</span>
+            <span>Built and maintained <span className="text-foreground font-medium">8 university projects</span> across frontend, backend, and integrations, including SIAMI, Upconnect, and LPIP.</span>
           </li>
           <li className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
             <span className="text-foreground mt-0.5 shrink-0 font-mono text-xs">—</span>

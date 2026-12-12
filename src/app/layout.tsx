@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | Khoirul Husein",
   },
   description:
-    "Full-stack developer based in Bekasi, Indonesia. Building web platforms at Universitas Pancasila: an alumni network, quality audits, and a public archive of student work. Open to the right opportunity.",
+    "Full-stack developer based in Bekasi, Indonesia. Building and maintaining web platforms at Universitas Pancasila, from public websites to internal systems. Open to the right opportunity.",
 
   keywords: [
     "Khoirul Husein",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     url:         BASE_URL,
     siteName:    "Khoirul Husein — Portfolio",
     title:       "Khoirul Husein — Full-Stack Developer",
-    description: "Full-stack developer based in Bekasi, Indonesia. Building web platforms at Universitas Pancasila: an alumni network, quality audits, and a public archive of student work.",
+    description: "Full-stack developer based in Bekasi, Indonesia. Building and maintaining web platforms at Universitas Pancasila, from public websites to internal systems.",
     images: [
       {
         url:    "/actionItem/irul.webp",
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
   twitter: {
     card:        "summary_large_image",
     title:       "Khoirul Husein — Full-Stack Developer",
-    description: "Full-stack developer based in Bekasi, Indonesia. Building web platforms at Universitas Pancasila: an alumni network, quality audits, and a public archive of student work.",
+    description: "Full-stack developer based in Bekasi, Indonesia. Building and maintaining web platforms at Universitas Pancasila, from public websites to internal systems.",
     images:      ["/actionItem/irul.webp"],
     creator:     "@khoirulhusein",
   },

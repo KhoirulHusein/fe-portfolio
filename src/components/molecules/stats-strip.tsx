@@ -7,7 +7,7 @@ import { Diamond } from "@/components/atoms/diamond";
 const STATS = [
   { value: "2+",          label: "Years of experience" },
   { value: "E2E",         label: "Architecture to delivery" },
-  { value: "3",           label: "University platforms" },
+  { value: "8",           label: "University projects" },
   { value: "Open",        label: "To the right offer" },
 ];
 
