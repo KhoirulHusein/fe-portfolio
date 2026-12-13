@@ -34,7 +34,7 @@ export function AudioController() {
       transition={{ delay: 1.5, duration: 0.3 }}
       onClick={toggleAudio}
       className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-background/80 backdrop-blur-sm border border-border shadow-lg hover:bg-background transition-colors group"
-      aria-label={isPlaying ? "Pause audio" : "Play audio"}
+      aria-label={isPlaying ? "Pause music" : "Play music"}
     >
       <div className="relative w-6 h-6 flex items-center justify-center">
         {/* Sound wave bars */}
@@ -85,7 +85,7 @@ export function AudioController() {
 
       {/* Tooltip */}
       <span className="absolute right-full mr-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded text-xs bg-foreground text-background opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-        {isPlaying ? "Pause" : "Play"}
+        {isPlaying ? "Pause music" : "Play music"}
       </span>
     </motion.button>
   );

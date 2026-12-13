@@ -1,128 +1,70 @@
 "use client";
 
 import { motion, AnimatePresence } from "motion/react";
-import { useEffect, useState, useRef, useCallback } from "react";
-import { AudioManager } from "@/lib/audio-manager";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
-const AUDIO_PREF_KEY = "portfolio-audio-preference";
+/** Longest wait, counted from navigation, even if images are still loading */
+const MAX_WAIT_MS = 1000;
 
-function getAudioPref(): "with" | "silent" | null {
-  try {
-    const val = localStorage.getItem(AUDIO_PREF_KEY);
-    if (val === "with" || val === "silent") return val;
-    return null;
-  } catch {
-    // localStorage unavailable (private mode, storage blocked, etc.)
-    return null;
-  }
-}
-
-function setAudioPref(pref: "with" | "silent") {
-  try {
-    localStorage.setItem(AUDIO_PREF_KEY, pref);
-  } catch {
-    // Silently ignore — QuotaExceededError or SecurityError
-  }
-}
+const noop = () => () => {};
 
 export function PageLoader() {
-  const [isLoading, setIsLoading] = useState(true);
+  // True only while hydrating a full page load, so in-app navigation skips the loader
+  const isFirstLoad = useSyncExternalStore(noop, () => false, () => true);
+  const [isLoading, setIsLoading] = useState(isFirstLoad);
   const [isRevealing, setIsRevealing] = useState(false);
-  const [showEntryGate, setShowEntryGate] = useState(false);
-  const [progress, setProgress] = useState(0);
-
-  const triggerReveal = () => {
-    // Honour /#project style links, otherwise start at the top
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
-    setIsRevealing(true);
-    setTimeout(() => {
-      setIsLoading(false);
-      document.body.style.overflow = "";
-    }, 1200);
-  };
-
-  const handleEnterWithAudio = () => {
-    setAudioPref("with");
-    AudioManager.fadeIn();
-    triggerReveal();
-  };
-
-  const handleEnterSilently = () => {
-    setAudioPref("silent");
-    triggerReveal();
-  };
 
   useEffect(() => {
-    let gateTimer: ReturnType<typeof setTimeout> | null = null;
-    document.body.style.overflow = "hidden";
+    if (!isLoading) return;
 
-    const progressInterval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(progressInterval);
-          return 100;
-        }
-        return prev + Math.random() * 12;
-      });
-    }, 120);
+    const timers: ReturnType<typeof setTimeout>[] = [];
 
-    const handleLoad = () => {
-      clearInterval(progressInterval);
-      setProgress(100);
-
-      gateTimer = setTimeout(() => {
-        const saved = getAudioPref();
-
-        if (saved === "with") {
-          // Saved preference: with audio — attempt autoplay
-          const audio = AudioManager.getInstance();
-          const playPromise = audio?.play();
-
-          if (playPromise) {
-            playPromise
-              .then(() => {
-                // Autoplay succeeded
-                AudioManager.fadeIn();
-                triggerReveal();
-              })
-              .catch(() => {
-                // Autoplay blocked — enter silently but keep the preference;
-                // the audio button can still start it
-                triggerReveal();
-              });
-          } else {
-            triggerReveal();
-          }
-        } else if (saved === "silent") {
-          triggerReveal();
-        } else {
-          // No preference yet — show the gate
-          setShowEntryGate(true);
-        }
-      }, 500);
-    };
-
-    if (document.readyState === "complete") {
-      handleLoad();
-    } else {
-      window.addEventListener("load", handleLoad);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timers.push(setTimeout(() => setIsLoading(false)));
+      return () => timers.forEach(clearTimeout);
     }
 
+    document.body.style.overflow = "hidden";
+
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      // Honour /#project style links, otherwise start at the top
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+      setIsRevealing(true);
+      timers.push(
+        setTimeout(() => {
+          setIsLoading(false);
+          document.body.style.overflow = "";
+        }, 1200),
+      );
+    };
+
+    timers.push(
+      setTimeout(
+        reveal,
+        document.readyState === "complete" ? 0 : MAX_WAIT_MS - performance.now(),
+      ),
+    );
+    window.addEventListener("load", reveal);
+
     return () => {
-      window.removeEventListener("load", handleLoad);
-      clearInterval(progressInterval);
-      if (gateTimer) clearTimeout(gateTimer);
+      window.removeEventListener("load", reveal);
+      timers.forEach(clearTimeout);
       document.body.style.overflow = "";
     };
+    // Runs once: isLoading is only read for its initial value
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <AnimatePresence>
       {isLoading && (
         <motion.div
-          className="fixed inset-0 z-9999 flex items-center justify-center overflow-hidden"
+          className="fixed inset-0 z-9999 flex items-center justify-center overflow-hidden motion-reduce:hidden"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
@@ -140,7 +82,7 @@ export function PageLoader() {
 
           {/* Loading content */}
           <AnimatePresence mode="wait">
-            {!isRevealing && !showEntryGate && (
+            {!isRevealing && (
               <motion.div
                 className="relative z-10 flex flex-col items-center gap-8"
                 initial={{ opacity: 1 }}
@@ -361,33 +303,15 @@ export function PageLoader() {
                   ))}
                 </div>
 
-                {/* Progress bar with glow */}
-                <div className="relative w-52">
-                  <div className="w-full h-1 bg-primary/10 rounded-full overflow-hidden">
-                    <motion.div
-                      className="h-full bg-linear-to-r from-primary/50 via-primary to-primary/50 rounded-full"
-                      initial={{ width: "0%" }}
-                      animate={{ width: `${Math.min(progress, 100)}%` }}
-                      transition={{ duration: 0.2, ease: "easeOut" }}
-                    />
-                  </div>
-                  {/* Glow effect on progress */}
+                {/* Progress bar, fills over the longest wait */}
+                <div className="w-52 h-1 bg-primary/10 rounded-full overflow-hidden">
                   <motion.div
-                    className="absolute top-0 h-1 w-8 rounded-full bg-primary blur-sm"
-                    style={{ left: `calc(${Math.min(progress, 100)}% - 16px)` }}
-                    animate={{ opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 0.8, repeat: Infinity }}
+                    className="h-full bg-linear-to-r from-primary/50 via-primary to-primary/50 rounded-full origin-left"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: MAX_WAIT_MS / 1000, ease: "easeOut" }}
                   />
                 </div>
-
-                {/* Percentage text */}
-                <motion.div
-                  className="text-3xl font-bold text-primary tabular-nums"
-                  animate={{ opacity: [0.7, 1, 0.7] }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
-                >
-                  {Math.min(Math.round(progress), 100)}%
-                </motion.div>
 
                 {/* Loading text with wave */}
                 <div className="flex items-center gap-1 text-sm text-muted-foreground font-medium tracking-[0.3em]">
@@ -435,172 +359,9 @@ export function PageLoader() {
                 ))}
               </motion.div>
             )}
-
-            {/* Entry Gate - Audio Choice */}
-            {!isRevealing && showEntryGate && (
-              <motion.div
-                key="entry-gate"
-                className="relative z-10 flex flex-col items-center gap-8"
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: -30 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-              >
-                {/* Animated sound waves decoration */}
-                <div className="relative w-20 h-20">
-                  {[...Array(3)].map((_, i) => (
-                    <motion.div
-                      key={`wave-${i}`}
-                      className="absolute inset-0 rounded-full border-2 border-primary/30"
-                      animate={{
-                        scale: [1, 1.5 + i * 0.3, 1],
-                        opacity: [0.6, 0, 0.6],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        delay: i * 0.4,
-                        ease: "easeOut",
-                      }}
-                    />
-                  ))}
-                  <motion.div
-                    className="absolute inset-0 flex items-center justify-center"
-                    animate={{ scale: [1, 1.1, 1] }}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <svg viewBox="0 0 24 24" className="w-10 h-10 text-primary" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M9 18V5l12-2v13" />
-                      <circle cx="6" cy="18" r="3" />
-                      <circle cx="18" cy="16" r="3" />
-                    </svg>
-                  </motion.div>
-                </div>
-
-                {/* Title */}
-                <div className="text-center space-y-2">
-                  <motion.h2 
-                    className="text-2xl font-bold text-foreground"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    Experience with Sound?
-                  </motion.h2>
-                  <motion.p 
-                    className="text-sm text-muted-foreground max-w-xs"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                  >
-                    This portfolio has ambient music for a better experience
-                  </motion.p>
-                </div>
-
-                {/* Buttons */}
-                <motion.div 
-                  className="flex flex-col sm:flex-row gap-3"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
-                >
-                  <motion.button
-                    onClick={handleEnterWithAudio}
-                    className="px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium text-sm flex items-center gap-2 hover:opacity-90 transition-opacity"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                    </svg>
-                    Enter with Audio
-                  </motion.button>
-                  <motion.button
-                    onClick={handleEnterSilently}
-                    className="px-6 py-3 rounded-full border border-border text-foreground font-medium text-sm flex items-center gap-2 hover:bg-muted transition-colors"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                      <line x1="22" y1="9" x2="16" y2="15" />
-                      <line x1="16" y1="9" x2="22" y2="15" />
-                    </svg>
-                    Enter Silently
-                  </motion.button>
-                </motion.div>
-
-                {/* Floating particles */}
-                {[...Array(12)].map((_, i) => (
-                  <motion.div
-                    key={`particle-gate-${i}`}
-                    className="absolute w-1 h-1 rounded-full bg-primary/30"
-                    style={{
-                      left: `${10 + (i * 7)}%`,
-                      top: `${20 + (i % 3) * 25}%`,
-                    }}
-                    animate={{
-                      y: [0, -30, 0],
-                      opacity: [0, 0.5, 0],
-                      scale: [0, 1, 0],
-                    }}
-                    transition={{
-                      duration: 2 + (i % 3),
-                      repeat: Infinity,
-                      delay: i * 0.2,
-                      ease: "easeInOut",
-                    }}
-                  />
-                ))}
-              </motion.div>
-            )}
           </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>
   );
-}
-
-// Export audio controller hook for use in other components
-export function useAudioController() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const initAudio = useCallback((startPlaying: boolean) => {
-    if (typeof window === "undefined") return;
-    
-    if (!audioRef.current) {
-      audioRef.current = new Audio("/dancing-queen.mp3");
-      audioRef.current.loop = true;
-      audioRef.current.volume = 0.3;
-    }
-    
-    if (startPlaying) {
-      setIsPlaying(true);
-    }
-  }, []);
-
-  const toggle = useCallback(() => {
-    if (!audioRef.current) return;
-    
-    if (isPlaying) {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      audioRef.current.play().catch(console.error);
-      setIsPlaying(true);
-    }
-  }, [isPlaying]);
-
-  const toggleMute = useCallback(() => {
-    if (!audioRef.current) return;
-    
-    audioRef.current.muted = !audioRef.current.muted;
-    setIsMuted(!isMuted);
-  }, [isMuted]);
-
-  return { isPlaying, isMuted, toggle, toggleMute, initAudio };
 }
