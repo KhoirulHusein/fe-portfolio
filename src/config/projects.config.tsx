@@ -46,7 +46,7 @@ export const projectCards: ProjectCard[] = [
     src: "/actionItem/wealio/landingpage.png",
     ctaText: "Visit",
     ctaLink: "https://wealio.app/en",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "PWA"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS v4", "Prisma", "PostgreSQL", "Redis", "Better Auth", "Docker", "PWA"],
     year: "2026",
     highlights: [
       {
@@ -111,7 +111,7 @@ export const projectCards: ProjectCard[] = [
             </p>
             <p>
               Wealio was designed around two opposing needs that are equally important: log fast on
-              mobile, analyze deep on desktop. Quick Add lets you record a transaction in three taps, 
+              mobile, analyze deep on desktop. Quick Add lets you record a transaction in seconds,
               no menus, no scrolling. Purpose-built transaction types ensure transfers and
               balance corrections never corrupt your expense reports.
             </p>
@@ -423,6 +423,32 @@ export const projectCards: ProjectCard[] = [
     ctaLink: "https://siami.univpancasila.ac.id/dashboard/login",
     tech: ["Laravel", "Filament", "Livewire", "PHP", "MySQL"],
     year: "2025",
+    highlights: [
+      {
+        title: "The full quality cycle",
+        text: "Five modules follow the cycle Indonesian universities use for quality assurance: set standards, carry them out, evaluate, control, and improve.",
+      },
+      {
+        title: "Two frameworks, one system",
+        text: "National quality standards and ISO clauses are both mapped to each unit, so one system covers both kinds of audit.",
+      },
+      {
+        title: "From finding to fix",
+        text: "Auditors record findings. The unit answers with a corrective action and evidence, and the auditor can send it back for revision.",
+      },
+      {
+        title: "Reports from live data",
+        text: "Internal audit reports and nonconformity lists are generated as PDFs for each unit. Nobody retypes them.",
+      },
+      {
+        title: "Staff data stays current",
+        text: "Units and employee records sync every month from the university's HR system.",
+      },
+      {
+        title: "Access that follows the org chart",
+        text: "Audited units see only their own data. Auditors also see the units assigned to them, and the quality office sees everything.",
+      },
+    ],
     story: [
       {
         // Beat 1 — The real problem: accreditation is coming
@@ -508,6 +534,32 @@ export const projectCards: ProjectCard[] = [
     ctaLink: "https://save-our-species.vercel.app/",
     tech: ["React", "Tailwind CSS", "REST API"],
     year: "2023-2024",
+    highlights: [
+      {
+        title: "Protected animal catalog",
+        text: "Visitors could search and filter protected animals, then open a page about each one.",
+      },
+      {
+        title: "Wildlife crime reports",
+        text: "A form to report harm to protected animals, with the location, priority, and what happened.",
+      },
+      {
+        title: "Volunteer sign-up",
+        text: "Conservation events with a date, a place, and a form to join.",
+      },
+      {
+        title: "Donations",
+        text: "Visitors could pick a conservation organization and donate to it from the site.",
+      },
+      {
+        title: "Articles",
+        text: "Short reads about endangered animals, with search.",
+      },
+      {
+        title: "Led a team of five",
+        text: "I set up the architecture and divided the work so five developers could build at the same time.",
+      },
+    ],
     story: [
       {
         // Beat 1 — The brief and the constraint
