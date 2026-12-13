@@ -1,27 +1,29 @@
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://byirul-deck.vercel.app";
 
-const fraunces = Fraunces({
+// Font files live in the repo so the build never depends on Google Fonts.
+const fraunces = localFont({
   variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
+  src: "./fonts/fraunces.woff2",
+  weight: "100 900",
+  adjustFontFallback: "Times New Roman",
 });
 
-const instrumentSans = Instrument_Sans({
+const instrumentSans = localFont({
   variable: "--font-instrument-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  src: "./fonts/instrument-sans.woff2",
+  weight: "400 600",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "400 500",
   preload: false, // only used below the fold
 });
 
