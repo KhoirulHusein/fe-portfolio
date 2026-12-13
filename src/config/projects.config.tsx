@@ -4,6 +4,8 @@ export interface GalleryImage {
   caption?: string;
   /** "video" renders an autoplay muted loop <video> — use .mp4 */
   type?: "image" | "video";
+  /** Phone screenshots: shown narrower on phones so they don't fill the screen */
+  portrait?: boolean;
 }
 
 export interface StorySection {
@@ -68,9 +70,9 @@ export const projectCards: ProjectCard[] = [
       },
       {
         images: [
-          { src: "/actionItem/wealio/demo_quick_add.mp4", type: "video", alt: "Quick Add demo", caption: "Quick Add — log a transaction in 3 taps" },
-          { src: "/actionItem/wealio/dashboard.png", alt: "Wealio dashboard", caption: "All accounts in one dashboard" },
-          { src: "/actionItem/wealio/account.png", alt: "Wealio landing page", caption: "wealio.app" },
+          { src: "/actionItem/wealio/demo_quick_add.mp4", type: "video", portrait: true, alt: "Quick Add demo", caption: "Quick Add — log a transaction in 3 taps" },
+          { src: "/actionItem/wealio/dashboard.png", alt: "Wealio dashboard", caption: "This month at a glance, with the latest transactions" },
+          { src: "/actionItem/wealio/account.png", alt: "Wealio accounts page", caption: "Bank accounts, cash, cards, and investments in one place" },
         ],
       },
       {
@@ -92,7 +94,7 @@ export const projectCards: ProjectCard[] = [
       },
       {
         images: [
-          { src: "/actionItem/wealio/quick_adds.png", alt: "Quick Add interface", caption: "Minimal Quick Add interface" },
+          { src: "/actionItem/wealio/quick_adds.png", portrait: true, alt: "Quick Add interface", caption: "Minimal Quick Add interface" },
           { src: "/actionItem/wealio/budget_tracking.png", alt: "Budget tracking", caption: "Budget alerts before you hit the limit" },
         ],
       },
