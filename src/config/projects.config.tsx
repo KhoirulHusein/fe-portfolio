@@ -48,6 +48,32 @@ export const projectCards: ProjectCard[] = [
     ctaLink: "https://wealio.app/en",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "PWA"],
     year: "2026",
+    highlights: [
+      {
+        title: "Transfers are not expenses",
+        text: "Moving money from BCA to GoPay changes two balances and nothing else. Monthly reports only count what was earned and spent.",
+      },
+      {
+        title: "Credit cards that add up",
+        text: "Every charge stays pending until the bill is paid. Payments settle the oldest charges first, and refunds lower the bill.",
+      },
+      {
+        title: "Split Bill from a receipt",
+        text: "Scan a receipt, assign each item, and split tax and fees. Each friend can open a link to see their share.",
+      },
+      {
+        title: "Spending Power",
+        text: "Net worth says what you own. Spending Power says what is free to use after card bills and Savings Pots.",
+      },
+      {
+        title: "Eight currencies",
+        text: "Accounts can hold rupiah, US dollars, ringgit, yen, and more. Foreign balances are converted to rupiah in net worth.",
+      },
+      {
+        title: "Installs from the browser",
+        text: "Wealio is a web app that installs on any phone without an app store, in Indonesian and English.",
+      },
+    ],
     story: [
       {
         // Beat 1 — The problem (personal, relatable)
@@ -70,8 +96,8 @@ export const projectCards: ProjectCard[] = [
       },
       {
         images: [
-          { src: "/actionItem/wealio/demo_quick_add.mp4", type: "video", portrait: true, alt: "Quick Add demo", caption: "Quick Add — log a transaction in 3 taps" },
-          { src: "/actionItem/wealio/dashboard.png", alt: "Wealio dashboard", caption: "This month at a glance, with the latest transactions" },
+          { src: "/actionItem/wealio/demo_quick_add.mp4", type: "video", portrait: true, alt: "Quick Add demo", caption: "Quick Add: log an expense in seconds" },
+          { src: "/actionItem/wealio/dashboard.png", alt: "Wealio dashboard", caption: "This month at a glance, with budgets near their limit" },
           { src: "/actionItem/wealio/account.png", alt: "Wealio accounts page", caption: "Bank accounts, cash, cards, and investments in one place" },
         ],
       },
@@ -86,16 +112,20 @@ export const projectCards: ProjectCard[] = [
             <p>
               Wealio was designed around two opposing needs that are equally important: log fast on
               mobile, analyze deep on desktop. Quick Add lets you record a transaction in three taps, 
-              no menus, no scrolling. Six purpose-built transaction types ensure transfers and
+              no menus, no scrolling. Purpose-built transaction types ensure transfers and
               balance corrections never corrupt your expense reports.
+            </p>
+            <p>
+              Split Bill handles shared meals the same way. Scan the receipt, assign the items, and
+              see who still owes you.
             </p>
           </>
         ),
       },
       {
         images: [
-          { src: "/actionItem/wealio/quick_adds.png", portrait: true, alt: "Quick Add interface", caption: "Minimal Quick Add interface" },
-          { src: "/actionItem/wealio/budget_tracking.png", alt: "Budget tracking", caption: "Budget alerts before you hit the limit" },
+          { src: "/actionItem/wealio/split_bill.png", portrait: true, alt: "Split Bill on a phone", caption: "Split Bill: see who has paid you back" },
+          { src: "/actionItem/wealio/report.png", alt: "Monthly report with income and expense chart", caption: "Monthly report, with income and expenses over six months" },
         ],
       },
       {
@@ -109,6 +139,10 @@ export const projectCards: ProjectCard[] = [
               that&apos;s actually accurate, not two weeks behind.
             </p>
             <p>
+              Savings Pots set money aside for a goal. Spending Power then shows what is left after
+              card bills and those pots.
+            </p>
+            <p>
               Every feature in Wealio exists because it solved a real frustration, not because a
               competitor had it. No ads. No data sales. Just an honest tool for people who are serious
               about knowing where their money goes.
@@ -118,8 +152,8 @@ export const projectCards: ProjectCard[] = [
       },
       {
         images: [
-          { src: "/actionItem/wealio/net_worth.png", alt: "Real-time net worth", caption: "Real-time net worth including pending charges" },
-          { src: "/actionItem/wealio/recurring.png", alt: "Recurring transactions", caption: "Automatic recurring transactions" },
+          { src: "/actionItem/wealio/net_worth.png", alt: "Real-time net worth", caption: "Net worth, and how much of it is free to spend" },
+          { src: "/actionItem/wealio/savings_pots.png", alt: "Savings Pots with progress toward each goal", caption: "Savings Pots: money set aside for each goal" },
         ],
       },
     ],
