@@ -10,6 +10,18 @@
   --font-mono:    var(--font-jetbrains-mono);
 }
 
+/* next/font sizes its fallback for regular weight. Black headings run 12% wider,
+   so without this face titles re-wrap and shift the page when Fraunces loads. */
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Times New Roman");
+  font-weight: 900;
+  size-adjust: 129.3%;
+  ascent-override: 75.63%;
+  descent-override: 19.72%;
+  line-gap-override: 0%;
+}
+
 /* ─── Color Tokens ────────────────────────────────────────── */
 :root {
   /* Warm Monochromatic — Light */
@@ -199,6 +211,10 @@
 }
 .animate-intro-up {
   animation: intro-up 0.6s var(--ease-out-cubic) both;
+}
+@keyframes word-up {
+  from { transform: translateY(145%); }
+  to   { transform: none; }
 }
 @keyframes grow-x {
   from { transform: scaleX(0); }

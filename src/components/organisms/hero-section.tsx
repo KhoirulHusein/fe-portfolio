@@ -4,13 +4,12 @@ import { useRef, useEffect, useState, lazy, Suspense } from "react";
 import { Diamond } from "@/components/atoms/diamond";
 import { CharReveal } from "@/components/atoms/char-reveal";
 import { Magnetic } from "@/components/atoms/magnetic";
+import { introDelay } from "@/lib/utils";
 
 // Only imported when confirmed desktop — never shipped to mobile browsers
 const HeroCanvas = lazy(() =>
   import("@/components/atoms/hero-canvas").then((m) => ({ default: m.HeroCanvas }))
 );
-
-const introDelay = (seconds: number) => `calc(var(--intro-pace) * ${seconds}s)`;
 
 export default function HeroSection() {
   const heroRef    = useRef<HTMLElement>(null);
@@ -19,7 +18,7 @@ export default function HeroSection() {
   const [showCanvas, setShowCanvas] = useState(false);
 
   useEffect(() => {
-    const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const isDesktop = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
     if (isDesktop) setShowCanvas(true);
   }, []);
 
@@ -191,7 +190,7 @@ export default function HeroSection() {
                       e.preventDefault();
                       document.querySelector("#project")?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="group flex items-center gap-2 text-sm font-medium text-foreground transition-colors duration-300 hover:text-accent"
+                    className="group flex items-center gap-2 py-3 -my-3 text-sm font-medium text-foreground transition-colors duration-300 hover:text-accent"
                     style={{ fontFamily: "var(--font-instrument-sans)" }}
                   >
                     View Work
@@ -202,7 +201,7 @@ export default function HeroSection() {
                 <Magnetic strength={0.3}>
                   <a
                     href="mailto:irul.career@gmail.com"
-                    className="text-sm font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground"
+                    className="block py-3 -my-3 text-sm font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground"
                     style={{ fontFamily: "var(--font-instrument-sans)" }}
                   >
                     irul.career@gmail.com

@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import { projectCards, type StorySection } from "@/config/projects.config";
 import { ChaosGallery } from "@/components/molecules/chaos-gallery";
 import { Diamond } from "@/components/atoms/diamond";
-import { cn } from "@/lib/utils";
+import { cn, introDelay } from "@/lib/utils";
 
 type BezierCurve = [number, number, number, number];
 const ease: BezierCurve = [0.215, 0.61, 0.355, 1];
@@ -161,19 +161,14 @@ export default function ProjectDetailPage() {
   const postTitleDelay = 0.22 + words.length * 0.072 + 0.12;
 
   return (
-    <main className="min-h-screen bg-background text-foreground mt-20">
+    <main id="main" tabIndex={-1} className="outline-none min-h-screen bg-background text-foreground mt-20">
 
       {/* ── Breadcrumb bar ────────────────────────── */}
-      <motion.div
-        className="border-b border-border"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease, delay: 0 }}
-      >
+      <div className="animate-intro-up border-b border-border">
         <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 h-12 flex items-center justify-between">
           <Link
             href="/#project"
-            className="flex items-center gap-2 text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors duration-200"
+            className="flex items-center gap-2 py-3.5 text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors duration-200"
             style={{ fontFamily: "var(--font-instrument-sans)" }}
           >
             <span className="text-sm leading-none">←</span>
@@ -186,17 +181,15 @@ export default function ProjectDetailPage() {
             {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </span>
         </div>
-      </motion.div>
+      </div>
 
       {/* ── Hero ──────────────────────────────────── */}
       <section className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 pt-16 pb-12 md:pt-24 md:pb-16">
 
         {/* Category label */}
-        <motion.div
-          className="flex items-center gap-2 mb-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.08 }}
+        <div
+          className="animate-intro-up flex items-center gap-2 mb-10"
+          style={{ animationDelay: introDelay(0.08) }}
         >
           <Diamond size={7} className="text-accent" />
           <span
@@ -205,7 +198,7 @@ export default function ProjectDetailPage() {
           >
             {project.description}
           </span>
-        </motion.div>
+        </div>
 
         {/* Title — word-by-word mask reveal */}
         <h1
@@ -219,20 +212,18 @@ export default function ProjectDetailPage() {
               // Padding keeps overhanging glyphs inside the mask; margins cancel it out
               className="inline-block overflow-hidden pt-[0.1em] -mt-[0.1em] pb-[0.25em] -mb-[0.25em] pr-[0.1em] mr-[0.12em]"
             >
-              <motion.span
-                className="inline-block"
-                initial={{ y: "145%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.78, ease, delay: 0.22 + i * 0.072 }}
+              <span
+                className="inline-block animate-[word-up_0.78s_var(--ease-out-cubic)_both]"
+                style={{ animationDelay: introDelay(0.22 + i * 0.072) }}
               >
                 {word}
-              </motion.span>
+              </span>
             </span>
           ))}
         </h1>
 
         {/* CTA */}
-        <motion.div {...fadeUp(postTitleDelay)}>
+        <div className="animate-intro-up" style={{ animationDelay: introDelay(postTitleDelay) }}>
           <a
             href={project.ctaLink}
             target="_blank"
@@ -245,16 +236,14 @@ export default function ProjectDetailPage() {
               ↗
             </span>
           </a>
-        </motion.div>
+        </div>
       </section>
 
       {/* ── Hero Image ────────────────────────────── */}
       {project.src && (
-        <motion.div
-          className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16"
-          initial={{ opacity: 0, y: 36, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.85, ease, delay: postTitleDelay + 0.05 }}
+        <div
+          className="animate-intro-up max-w-7xl mx-auto px-6 md:px-10 lg:px-16"
+          style={{ animationDelay: introDelay(postTitleDelay + 0.05) }}
         >
           <div className="relative w-full aspect-video overflow-hidden border border-border bg-muted">
             <Image
@@ -283,13 +272,13 @@ export default function ProjectDetailPage() {
               </video>
             )}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* ── Metadata strip ────────────────────────── */}
-      <motion.div
-        className="border-y border-border mt-16"
-        {...fadeUp(postTitleDelay + 0.15)}
+      <div
+        className="animate-intro-up border-y border-border mt-16"
+        style={{ animationDelay: introDelay(postTitleDelay + 0.15) }}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
           <div className="grid grid-cols-2 md:grid-cols-4 md:divide-x divide-border">
@@ -323,7 +312,7 @@ export default function ProjectDetailPage() {
                 href={project.ctaLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline underline-offset-4 break-all"
+                className="inline-block py-3 -my-3 text-accent hover:underline underline-offset-4 break-all"
                 style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: "0.7rem" }}
               >
                 {project.ctaLink.replace(/^https?:\/\//, "")}
@@ -331,7 +320,7 @@ export default function ProjectDetailPage() {
             </MetaCell>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* ── Highlights ────────────────────────────── */}
       {project.highlights && (

@@ -11,7 +11,7 @@ const links = [
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-background text-foreground flex flex-col justify-center max-w-7xl mx-auto px-6 md:px-10 lg:px-16 py-28">
+    <main id="main" tabIndex={-1} className="outline-none min-h-screen bg-background text-foreground flex flex-col justify-center max-w-7xl mx-auto px-6 md:px-10 lg:px-16 py-28">
       <p className="flex items-center gap-2 text-xs tracking-widest uppercase text-muted-foreground [font-family:var(--font-instrument-sans)]">
         <Diamond size={7} className="text-accent" />
         Error 404

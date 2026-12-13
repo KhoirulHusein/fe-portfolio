@@ -11,7 +11,8 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Native scroll on touch devices — Lenis adds JS weight with no benefit on mobile
     const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-    if (isTouch) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isTouch || reduceMotion) return;
 
     const lenis = new Lenis({
       duration: 1.2,
