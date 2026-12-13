@@ -56,7 +56,7 @@ function PageContent() {
       {/* Counter on LEFT — audio button stays on right, no overlap */}
       <SectionCounter />
 
-      <main className="relative w-full">
+      <main id="main" tabIndex={-1} className="relative w-full outline-none">
         <HeroSection />
         <StatsStrip />
         <AboutSection />

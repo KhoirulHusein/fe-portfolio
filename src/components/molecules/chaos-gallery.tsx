@@ -3,14 +3,7 @@
 import Image from "next/image"; // used inside GalleryMedia
 import { motion } from "motion/react";
 import { useIsMobile } from "@/hooks/use-mobile";
-
-export interface GalleryImage {
-  src: string;
-  alt?: string;
-  caption?: string;
-  /** "video" renders an autoplay muted loop <video> instead of <Image> */
-  type?: "image" | "video";
-}
+import type { GalleryImage } from "@/config/projects.config";
 
 function GalleryMedia({ item, className }: { item: GalleryImage; className?: string }) {
   if (item.type === "video") {
@@ -31,7 +24,7 @@ function GalleryMedia({ item, className }: { item: GalleryImage; className?: str
       alt={item.alt ?? ""}
       width={0}
       height={0}
-      sizes="(max-width: 1280px) 50vw, 33vw"
+      sizes="(max-width: 767px) 100vw, (max-width: 1280px) 50vw, 33vw"
       className={className}
     />
   );
@@ -132,26 +125,27 @@ export function ChaosGallery({ images }: { images: GalleryImage[] }) {
   // ── Mobile: single column stacked
   if (isMobile) {
     return (
-      <div className="flex flex-col gap-3">
+      // key: without it React reuses the desktop nodes and their tilt stays on phones
+      <div key="mobile" className="flex flex-col gap-8">
         {visible.map((img, i) => (
-          <motion.div
+          <motion.figure
             key={i}
-            className="group relative w-full overflow-hidden border border-border bg-muted"
+            className={img.portrait ? "mx-auto w-60" : "w-full"}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.55, ease, delay: i * 0.07 }}
           >
-            <GalleryMedia item={img} className="w-full h-auto" />
+            <GalleryMedia item={img} className="w-full h-auto border border-border bg-muted" />
             {img.caption && (
-              <p
-                className="absolute bottom-2 left-3 right-3 text-xs text-white/80"
+              <figcaption
+                className="mt-2.5 text-sm text-foreground/65"
                 style={{ fontFamily: "var(--font-instrument-sans)" }}
               >
                 {img.caption}
-              </p>
+              </figcaption>
             )}
-          </motion.div>
+          </motion.figure>
         ))}
       </div>
     );

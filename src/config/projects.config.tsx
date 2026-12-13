@@ -4,6 +4,8 @@ export interface GalleryImage {
   caption?: string;
   /** "video" renders an autoplay muted loop <video> — use .mp4 */
   type?: "image" | "video";
+  /** Phone screenshots: shown narrower on phones so they don't fill the screen */
+  portrait?: boolean;
 }
 
 export interface StorySection {
@@ -17,6 +19,8 @@ export interface ProjectCard {
   id: string;
   description: string;
   title: string;
+  /** Search result and link preview text, 50 to 160 characters */
+  summary: string;
   src: string;
   /** Silent looping .mp4 (16:9) for the detail page header — `src` shows until it loads */
   video?: string;
@@ -38,11 +42,38 @@ export const projectCards: ProjectCard[] = [
     id: "wealio",
     description: "Personal Finance App",
     title: "Wealio — Personal Finance Tracker",
+    summary: "A personal finance app built for how Indonesians handle money, with wallet transfers, credit cards, and net worth tracked in real time.",
     src: "/actionItem/wealio/landingpage.png",
     ctaText: "Visit",
     ctaLink: "https://wealio.app/en",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "PWA"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS v4", "Prisma", "PostgreSQL", "Redis", "Better Auth", "Docker", "PWA"],
     year: "2026",
+    highlights: [
+      {
+        title: "Transfers are not expenses",
+        text: "Moving money from BCA to GoPay changes two balances and nothing else. Monthly reports only count what was earned and spent.",
+      },
+      {
+        title: "Credit cards that add up",
+        text: "Every charge stays pending until the bill is paid. Payments settle the oldest charges first, and refunds lower the bill.",
+      },
+      {
+        title: "Split Bill from a receipt",
+        text: "Scan a receipt, assign each item, and split tax and fees. Each friend can open a link to see their share.",
+      },
+      {
+        title: "Spending Power",
+        text: "Net worth says what you own. Spending Power says what is free to use after card bills and Savings Pots.",
+      },
+      {
+        title: "Eight currencies",
+        text: "Accounts can hold rupiah, US dollars, ringgit, yen, and more. Foreign balances are converted to rupiah in net worth.",
+      },
+      {
+        title: "Installs from the browser",
+        text: "Wealio is a web app that installs on any phone without an app store, in Indonesian and English.",
+      },
+    ],
     story: [
       {
         // Beat 1 — The problem (personal, relatable)
@@ -65,9 +96,9 @@ export const projectCards: ProjectCard[] = [
       },
       {
         images: [
-          { src: "/actionItem/wealio/demo_quick_add.mp4", type: "video", alt: "Quick Add demo", caption: "Quick Add — log a transaction in 3 taps" },
-          { src: "/actionItem/wealio/dashboard.png", alt: "Wealio dashboard", caption: "All accounts in one dashboard" },
-          { src: "/actionItem/wealio/account.png", alt: "Wealio landing page", caption: "wealio.app" },
+          { src: "/actionItem/wealio/demo_quick_add.mp4", type: "video", portrait: true, alt: "Quick Add demo", caption: "Quick Add: log an expense in seconds" },
+          { src: "/actionItem/wealio/dashboard.png", alt: "Wealio dashboard", caption: "This month at a glance, with budgets near their limit" },
+          { src: "/actionItem/wealio/account.png", alt: "Wealio accounts page", caption: "Bank accounts, cash, cards, and investments in one place" },
         ],
       },
       {
@@ -80,17 +111,21 @@ export const projectCards: ProjectCard[] = [
             </p>
             <p>
               Wealio was designed around two opposing needs that are equally important: log fast on
-              mobile, analyze deep on desktop. Quick Add lets you record a transaction in three taps, 
-              no menus, no scrolling. Six purpose-built transaction types ensure transfers and
+              mobile, analyze deep on desktop. Quick Add lets you record a transaction in seconds,
+              no menus, no scrolling. Purpose-built transaction types ensure transfers and
               balance corrections never corrupt your expense reports.
+            </p>
+            <p>
+              Split Bill handles shared meals the same way. Scan the receipt, assign the items, and
+              see who still owes you.
             </p>
           </>
         ),
       },
       {
         images: [
-          { src: "/actionItem/wealio/quick_adds.png", alt: "Quick Add interface", caption: "Minimal Quick Add interface" },
-          { src: "/actionItem/wealio/budget_tracking.png", alt: "Budget tracking", caption: "Budget alerts before you hit the limit" },
+          { src: "/actionItem/wealio/split_bill.png", portrait: true, alt: "Split Bill on a phone", caption: "Split Bill: see who has paid you back" },
+          { src: "/actionItem/wealio/report.png", alt: "Monthly report with income and expense chart", caption: "Monthly report, with income and expenses over six months" },
         ],
       },
       {
@@ -104,6 +139,10 @@ export const projectCards: ProjectCard[] = [
               that&apos;s actually accurate, not two weeks behind.
             </p>
             <p>
+              Savings Pots set money aside for a goal. Spending Power then shows what is left after
+              card bills and those pots.
+            </p>
+            <p>
               Every feature in Wealio exists because it solved a real frustration, not because a
               competitor had it. No ads. No data sales. Just an honest tool for people who are serious
               about knowing where their money goes.
@@ -113,8 +152,8 @@ export const projectCards: ProjectCard[] = [
       },
       {
         images: [
-          { src: "/actionItem/wealio/net_worth.png", alt: "Real-time net worth", caption: "Real-time net worth including pending charges" },
-          { src: "/actionItem/wealio/recurring.png", alt: "Recurring transactions", caption: "Automatic recurring transactions" },
+          { src: "/actionItem/wealio/net_worth.png", alt: "Real-time net worth", caption: "Net worth, and how much of it is free to spend" },
+          { src: "/actionItem/wealio/savings_pots.png", alt: "Savings Pots with progress toward each goal", caption: "Savings Pots: money set aside for each goal" },
         ],
       },
     ],
@@ -125,6 +164,7 @@ export const projectCards: ProjectCard[] = [
     id: "upconnect",
     description: "Universitas Pancasila",
     title: "Upconnect — Alumni Network",
+    summary: "The alumni platform of Universitas Pancasila: verified profiles, a job board, and one login for Tracer Study and Career Services.",
     src: "/actionItem/upconnect/landing_en.png",
     video: "/actionItem/upconnect/demo.mp4",
     ctaText: "Visit",
@@ -266,6 +306,7 @@ export const projectCards: ProjectCard[] = [
     id: "lpip",
     description: "Universitas Pancasila",
     title: "LPIP — Institute Profile",
+    summary: "A bilingual institute website for Universitas Pancasila that doubles as a public, searchable archive of student work.",
     src: "/actionItem/lpip/landing.png",
     video: "/actionItem/lpip/demo.mp4",
     ctaText: "Visit",
@@ -376,11 +417,38 @@ export const projectCards: ProjectCard[] = [
     id: "siami-project",
     description: "Universitas Pancasila",
     title: "SIAMI (Audit Management System)",
+    summary: "An internal quality audit system for Universitas Pancasila, with audit data and history in one place, ready for accreditation.",
     src: "/actionItem/siami/dashboard.png",
     ctaText: "Visit",
     ctaLink: "https://siami.univpancasila.ac.id/dashboard/login",
     tech: ["Laravel", "Filament", "Livewire", "PHP", "MySQL"],
     year: "2025",
+    highlights: [
+      {
+        title: "The full quality cycle",
+        text: "Five modules follow the cycle Indonesian universities use for quality assurance: set standards, carry them out, evaluate, control, and improve.",
+      },
+      {
+        title: "Two frameworks, one system",
+        text: "National quality standards and ISO clauses are both mapped to each unit, so one system covers both kinds of audit.",
+      },
+      {
+        title: "From finding to fix",
+        text: "Auditors record findings. The unit answers with a corrective action and evidence, and the auditor can send it back for revision.",
+      },
+      {
+        title: "Reports from live data",
+        text: "Internal audit reports and nonconformity lists are generated as PDFs for each unit. Nobody retypes them.",
+      },
+      {
+        title: "Staff data stays current",
+        text: "Units and employee records sync every month from the university's HR system.",
+      },
+      {
+        title: "Access that follows the org chart",
+        text: "Audited units see only their own data. Auditors also see the units assigned to them, and the quality office sees everything.",
+      },
+    ],
     story: [
       {
         // Beat 1 — The real problem: accreditation is coming
@@ -460,11 +528,38 @@ export const projectCards: ProjectCard[] = [
     id: "save-our-species",
     description: "Dicoding Capstone Project",
     title: "Save Our Species",
+    summary: "An educational website about endangered animals, built by a team of five developers as a Dicoding capstone project.",
     src: "/actionItem/save-our-species/landing_page.png",
     ctaText: "Visit",
     ctaLink: "https://save-our-species.vercel.app/",
     tech: ["React", "Tailwind CSS", "REST API"],
     year: "2023-2024",
+    highlights: [
+      {
+        title: "Protected animal catalog",
+        text: "Visitors could search and filter protected animals, then open a page about each one.",
+      },
+      {
+        title: "Wildlife crime reports",
+        text: "A form to report harm to protected animals, with the location, priority, and what happened.",
+      },
+      {
+        title: "Volunteer sign-up",
+        text: "Conservation events with a date, a place, and a form to join.",
+      },
+      {
+        title: "Donations",
+        text: "Visitors could pick a conservation organization and donate to it from the site.",
+      },
+      {
+        title: "Articles",
+        text: "Short reads about endangered animals, with search.",
+      },
+      {
+        title: "Led a team of five",
+        text: "I set up the architecture and divided the work so five developers could build at the same time.",
+      },
+    ],
     story: [
       {
         // Beat 1 — The brief and the constraint

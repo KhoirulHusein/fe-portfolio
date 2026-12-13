@@ -60,14 +60,6 @@ export const AudioManager = {
     return audioInstance;
   },
 
-  fadeIn: (duration = 4000) => {
-    const audio = AudioManager.getInstance();
-    if (!audio) return;
-    audio.volume = 0;
-    audio.play().catch(console.error);
-    fadeTo(TARGET_VOLUME, duration);
-  },
-
   play: () => {
     const audio = AudioManager.getInstance();
     if (!audio) return;

@@ -47,10 +47,10 @@ export default function AboutSection() {
                 style={{ fontFamily: "var(--font-fraunces)" }}
                 aria-label="Building things that matter."
               >
-                <div className="overflow-hidden">
+                <div>
                   <CharReveal text="Building things" trigger="viewport" delay={120} stagger={0.03} duration={0.65} />
                 </div>
-                <div className="overflow-hidden">
+                <div>
                   <CharReveal text="that matter." trigger="viewport" delay={300} stagger={0.03} duration={0.65} />
                 </div>
               </h2>
@@ -107,6 +107,14 @@ export default function AboutSection() {
           <SectionDivider />
         </div>
       </SectionSlide>
+
+      <h2
+        className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 pt-12 md:pt-16 text-3xl md:text-5xl font-black leading-tight tracking-[-0.04em] text-foreground"
+        style={{ fontFamily: "var(--font-fraunces)" }}
+        aria-label="Experience"
+      >
+        <CharReveal text="Experience" trigger="viewport" delay={80} stagger={0.04} duration={0.7} />
+      </h2>
 
       {/* Timeline scrolls naturally below */}
       <Timeline data={timelineData} />

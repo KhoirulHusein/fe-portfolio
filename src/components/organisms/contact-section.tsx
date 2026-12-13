@@ -48,13 +48,13 @@ export default function ContactSection() {
             style={{ fontFamily: "var(--font-fraunces)" }}
             aria-label="Let's build something together."
           >
-            <div className="overflow-hidden">
+            <div>
               <CharReveal text="Let's build" trigger="viewport" delay={80}  stagger={0.04} duration={0.75} />
             </div>
-            <div className="overflow-hidden">
+            <div>
               <CharReveal text="something"  trigger="viewport" delay={260} stagger={0.04} duration={0.75} />
             </div>
-            <div className="overflow-hidden">
+            <div>
               <CharReveal text="together."  trigger="viewport" delay={430} stagger={0.04} duration={0.75} />
             </div>
           </h2>
@@ -85,14 +85,14 @@ export default function ContactSection() {
             </div>
 
             {/* Links — stagger from right */}
-            <div className="flex flex-col gap-3" style={{ fontFamily: "var(--font-instrument-sans)" }}>
+            <div className="flex flex-col" style={{ fontFamily: "var(--font-instrument-sans)" }}>
               {links.map((link, i) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
                   target={link.external ? "_blank" : undefined}
                   rel={link.external ? "noopener noreferrer" : undefined}
-                  className="group flex items-center gap-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
+                  className="group flex items-center gap-2 py-3 md:py-1.5 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
