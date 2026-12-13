@@ -47,6 +47,17 @@ function ProjectRow({
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.65, ease, delay: index * 0.08 }}
     >
+      {/* Phones have no hover preview, so the screenshot sits in the row */}
+      <div className="relative mb-5 aspect-video overflow-hidden rounded-sm bg-muted md:hidden">
+        <Image
+          src={project.src}
+          alt=""
+          fill
+          sizes="(max-width: 768px) calc(100vw - 48px), 1px"
+          className="object-cover object-top"
+        />
+      </div>
+
       <div className="flex items-start justify-between gap-6">
         {/* Left */}
         <div className="flex-1 min-w-0">
@@ -79,7 +90,7 @@ function ProjectRow({
             className="text-xs tracking-widest uppercase"
             style={{ fontFamily: "var(--font-instrument-sans)" }}
           >
-            Visit
+            View
           </span>
         </div>
       </div>
@@ -129,7 +140,7 @@ export function WorkList() {
         {cursor.visible && (
           <motion.div
             key={cursor.src}
-            className="absolute top-0 left-0 pointer-events-none z-50 w-64 aspect-video rounded-sm overflow-hidden shadow-2xl"
+            className="absolute top-0 left-0 pointer-events-none z-50 hidden md:block w-64 aspect-video rounded-sm overflow-hidden shadow-2xl"
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}

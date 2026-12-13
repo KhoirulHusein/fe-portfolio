@@ -108,6 +108,14 @@ export default function AboutSection() {
         </div>
       </SectionSlide>
 
+      <h2
+        className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 pt-12 md:pt-16 text-3xl md:text-5xl font-black leading-tight tracking-[-0.04em] text-foreground"
+        style={{ fontFamily: "var(--font-fraunces)" }}
+        aria-label="Experience"
+      >
+        <CharReveal text="Experience" trigger="viewport" delay={80} stagger={0.04} duration={0.7} />
+      </h2>
+
       {/* Timeline scrolls naturally below */}
       <Timeline data={timelineData} />
     </section>
