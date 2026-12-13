@@ -39,7 +39,7 @@ export default function ProjectsSection() {
               style={{ fontFamily: "var(--font-fraunces)" }}
               aria-label="Projects"
             >
-              <div className="overflow-hidden">
+              <div>
                 <CharReveal text="Projects" trigger="viewport" delay={80} stagger={0.05} duration={0.8} />
               </div>
             </h2>

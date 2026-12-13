@@ -47,10 +47,10 @@ export default function AboutSection() {
                 style={{ fontFamily: "var(--font-fraunces)" }}
                 aria-label="Building things that matter."
               >
-                <div className="overflow-hidden">
+                <div>
                   <CharReveal text="Building things" trigger="viewport" delay={120} stagger={0.03} duration={0.65} />
                 </div>
-                <div className="overflow-hidden">
+                <div>
                   <CharReveal text="that matter." trigger="viewport" delay={300} stagger={0.03} duration={0.65} />
                 </div>
               </h2>

@@ -48,13 +48,13 @@ export default function ContactSection() {
             style={{ fontFamily: "var(--font-fraunces)" }}
             aria-label="Let's build something together."
           >
-            <div className="overflow-hidden">
+            <div>
               <CharReveal text="Let's build" trigger="viewport" delay={80}  stagger={0.04} duration={0.75} />
             </div>
-            <div className="overflow-hidden">
+            <div>
               <CharReveal text="something"  trigger="viewport" delay={260} stagger={0.04} duration={0.75} />
             </div>
-            <div className="overflow-hidden">
+            <div>
               <CharReveal text="together."  trigger="viewport" delay={430} stagger={0.04} duration={0.75} />
             </div>
           </h2>

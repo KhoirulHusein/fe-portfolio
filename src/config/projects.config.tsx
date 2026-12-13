@@ -17,6 +17,8 @@ export interface ProjectCard {
   id: string;
   description: string;
   title: string;
+  /** Search result and link preview text, 50 to 160 characters */
+  summary: string;
   src: string;
   /** Silent looping .mp4 (16:9) for the detail page header — `src` shows until it loads */
   video?: string;
@@ -38,6 +40,7 @@ export const projectCards: ProjectCard[] = [
     id: "wealio",
     description: "Personal Finance App",
     title: "Wealio — Personal Finance Tracker",
+    summary: "A personal finance app built for how Indonesians handle money, with wallet transfers, credit cards, and net worth tracked in real time.",
     src: "/actionItem/wealio/landingpage.png",
     ctaText: "Visit",
     ctaLink: "https://wealio.app/en",
@@ -125,6 +128,7 @@ export const projectCards: ProjectCard[] = [
     id: "upconnect",
     description: "Universitas Pancasila",
     title: "Upconnect — Alumni Network",
+    summary: "The alumni platform of Universitas Pancasila: verified profiles, a job board, and one login for Tracer Study and Career Services.",
     src: "/actionItem/upconnect/landing_en.png",
     video: "/actionItem/upconnect/demo.mp4",
     ctaText: "Visit",
@@ -266,6 +270,7 @@ export const projectCards: ProjectCard[] = [
     id: "lpip",
     description: "Universitas Pancasila",
     title: "LPIP — Institute Profile",
+    summary: "A bilingual institute website for Universitas Pancasila that doubles as a public, searchable archive of student work.",
     src: "/actionItem/lpip/landing.png",
     video: "/actionItem/lpip/demo.mp4",
     ctaText: "Visit",
@@ -376,6 +381,7 @@ export const projectCards: ProjectCard[] = [
     id: "siami-project",
     description: "Universitas Pancasila",
     title: "SIAMI (Audit Management System)",
+    summary: "An internal quality audit system for Universitas Pancasila, with audit data and history in one place, ready for accreditation.",
     src: "/actionItem/siami/dashboard.png",
     ctaText: "Visit",
     ctaLink: "https://siami.univpancasila.ac.id/dashboard/login",
@@ -460,6 +466,7 @@ export const projectCards: ProjectCard[] = [
     id: "save-our-species",
     description: "Dicoding Capstone Project",
     title: "Save Our Species",
+    summary: "An educational website about endangered animals, built by a team of five developers as a Dicoding capstone project.",
     src: "/actionItem/save-our-species/landing_page.png",
     ctaText: "Visit",
     ctaLink: "https://save-our-species.vercel.app/",

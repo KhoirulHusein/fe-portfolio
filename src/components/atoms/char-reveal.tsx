@@ -41,14 +41,16 @@ export function CharReveal({
     visible: { transition: { staggerChildren: stagger, delayChildren: delayS } },
   };
 
+  // Negative insets: glyphs overhang their box (tight tracking and leading),
+  // so a 0% inset slices curves and descenders.
   const charVariants = {
     hidden: {
-      clipPath: "inset(0 0 100% 0)",
+      clipPath: "inset(-30% -30% 100% -30%)",
       y: "0.3em",
       opacity: 0,
     },
     visible: {
-      clipPath: "inset(0 0 0% 0)",
+      clipPath: "inset(-30% -30% -30% -30%)",
       y: "0em",
       opacity: 1,
       transition: { duration, ease },
@@ -71,7 +73,7 @@ export function CharReveal({
       aria-label={text}
     >
       {words.map((word, wi) => (
-        <span key={wi} className="inline-flex overflow-hidden">
+        <span key={wi} className="inline-flex">
           {word.split("").map((char, ci) => (
             <motion.span
               key={ci}

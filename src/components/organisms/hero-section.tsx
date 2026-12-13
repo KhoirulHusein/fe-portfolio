@@ -163,10 +163,10 @@ export default function HeroSection() {
               }}
               aria-label="Khoirul Husein"
             >
-              <div className="overflow-hidden">
+              <div>
                 <CharReveal text="Khoirul" delay={200} stagger={0.04} duration={0.7} />
               </div>
-              <div className="overflow-hidden">
+              <div>
                 <CharReveal text="Husein" delay={500} stagger={0.04} duration={0.7} />
               </div>
             </h1>

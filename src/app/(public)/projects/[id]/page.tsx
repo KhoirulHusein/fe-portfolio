@@ -161,7 +161,7 @@ export default function ProjectDetailPage() {
   const postTitleDelay = 0.22 + words.length * 0.072 + 0.12;
 
   return (
-    <div className="min-h-screen bg-background text-foreground mt-20">
+    <main className="min-h-screen bg-background text-foreground mt-20">
 
       {/* ── Breadcrumb bar ────────────────────────── */}
       <motion.div
@@ -216,12 +216,12 @@ export default function ProjectDetailPage() {
           {words.map((word, i) => (
             <span
               key={i}
-              className="inline-block overflow-hidden"
-              style={{ marginRight: "0.22em" }}
+              // Padding keeps overhanging glyphs inside the mask; margins cancel it out
+              className="inline-block overflow-hidden pt-[0.1em] -mt-[0.1em] pb-[0.25em] -mb-[0.25em] pr-[0.1em] mr-[0.12em]"
             >
               <motion.span
                 className="inline-block"
-                initial={{ y: "110%" }}
+                initial={{ y: "145%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.78, ease, delay: 0.22 + i * 0.072 }}
               >
@@ -292,16 +292,16 @@ export default function ProjectDetailPage() {
         {...fadeUp(postTitleDelay + 0.15)}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-border">
+          <div className="grid grid-cols-2 md:grid-cols-4 md:divide-x divide-border">
             <MetaCell label="Category" className="pr-8">
               {project.description}
             </MetaCell>
 
-            <MetaCell label="Year" className="px-8">
+            <MetaCell label="Year" className="md:px-8">
               {project.year ?? "—"}
             </MetaCell>
 
-            <MetaCell label="Stack" className="px-8">
+            <MetaCell label="Stack" className="col-span-2 md:col-span-1 md:px-8">
               {project.tech ? (
                 <div className="flex flex-wrap gap-1.5 mt-0.5">
                   {project.tech.map((t) => (
@@ -318,7 +318,7 @@ export default function ProjectDetailPage() {
               )}
             </MetaCell>
 
-            <MetaCell label="Live" className="pl-8 col-span-2 md:col-span-1">
+            <MetaCell label="Live" className="col-span-2 md:col-span-1 md:pl-8">
               <a
                 href={project.ctaLink}
                 target="_blank"
@@ -436,6 +436,6 @@ export default function ProjectDetailPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
