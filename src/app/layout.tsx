@@ -22,6 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+  preload: false, // only used below the fold
 });
 
 export const viewport: Viewport = {

@@ -180,11 +180,34 @@
 
 /* ─── Char Reveal (clip-path) ─────────────────────────────── */
 @keyframes char-reveal {
-  from { clip-path: inset(0 0 100% 0); transform: translateY(0.3em); }
-  to   { clip-path: inset(0 0 0% 0);   transform: translateY(0); }
+  /* Negative insets: glyphs overhang their box, so 0% would slice them */
+  from { clip-path: inset(-30% -30% 100% -30%); transform: translateY(0.3em); opacity: 0; }
+  to   { clip-path: inset(-30% -30% -30% -30%); transform: none; opacity: 1; }
 }
 .animate-char-reveal {
-  animation: char-reveal 0.6s var(--ease-out-cubic) forwards;
+  animation: char-reveal 0.6s var(--ease-out-cubic) both;
+}
+
+/* ─── Hero intro ──────────────────────────────────────────── */
+/* CSS, not Motion: it must run at first paint, before JavaScript arrives */
+:root { --intro-pace: 0.25; } /* phones have no loader to wait for */
+@media (min-width: 48rem) { :root { --intro-pace: 1; } }
+
+@keyframes intro-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-intro-up {
+  animation: intro-up 0.6s var(--ease-out-cubic) both;
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: none; }
+}
+
+/* ─── Page loader curtain ─────────────────────────────────── */
+@keyframes curtain-up {
+  to { transform: translateY(-100%); visibility: hidden; }
 }
 
 /* ─── Line Reveal ─────────────────────────────────────────── */
@@ -246,6 +269,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useEffect, useState, lazy, Suspense } from "react";
-import { motion } from "motion/react";
 import { Diamond } from "@/components/atoms/diamond";
 import { CharReveal } from "@/components/atoms/char-reveal";
 import { Magnetic } from "@/components/atoms/magnetic";
@@ -11,14 +10,7 @@ const HeroCanvas = lazy(() =>
   import("@/components/atoms/hero-canvas").then((m) => ({ default: m.HeroCanvas }))
 );
 
-type BezierCurve = [number, number, number, number];
-const ease: BezierCurve = [0.215, 0.61, 0.355, 1];
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease, delay },
-});
+const introDelay = (seconds: number) => `calc(var(--intro-pace) * ${seconds}s)`;
 
 export default function HeroSection() {
   const heroRef    = useRef<HTMLElement>(null);
@@ -140,17 +132,16 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 lg:px-16 pt-28 pb-10 min-h-screen flex flex-col justify-between">
 
         {/* Top meta row */}
-        <motion.div
-          className="flex items-center justify-between text-xs tracking-widest uppercase text-muted-foreground"
-          style={{ fontFamily: "var(--font-instrument-sans)" }}
-          {...fadeUp(0.1)}
+        <div
+          className="animate-intro-up flex items-center justify-between text-xs tracking-widest uppercase text-muted-foreground"
+          style={{ fontFamily: "var(--font-instrument-sans)", animationDelay: introDelay(0.1) }}
         >
           <span>Full-Stack Developer</span>
           <span className="flex items-center gap-2">
             <Diamond size={7} className="text-accent animate-pulse" />
             Open to Offers
           </span>
-        </motion.div>
+        </div>
 
         {/* Name — hero focal point */}
         <div className="flex-1 flex items-center">
@@ -172,17 +163,15 @@ export default function HeroSection() {
             </h1>
 
             {/* Separator */}
-            <motion.div
-              className="mt-6 md:mt-8 h-px w-full bg-muted origin-left"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.9, ease, delay: 0.85 }}
+            <div
+              className="mt-6 md:mt-8 h-px w-full bg-muted origin-left animate-[grow-x_0.9s_var(--ease-out-cubic)_both]"
+              style={{ animationDelay: introDelay(0.85) }}
             />
 
             {/* Tagline row */}
-            <motion.div
-              className="mt-5 md:mt-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
-              {...fadeUp(1.0)}
+            <div
+              className="animate-intro-up mt-5 md:mt-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
+              style={{ animationDelay: introDelay(1) }}
             >
               <p
                 className="text-base md:text-lg text-muted-foreground max-w-sm leading-relaxed"
@@ -220,27 +209,21 @@ export default function HeroSection() {
                   </a>
                 </Magnetic>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Bottom row — right padding keeps "Scroll" clear of the fixed audio button */}
-        <motion.div
-          className="flex items-center justify-between pr-16 2xl:pr-0 text-xs tracking-widest uppercase text-muted-foreground"
-          style={{ fontFamily: "var(--font-instrument-sans)" }}
-          {...fadeUp(1.2)}
+        <div
+          className="animate-intro-up flex items-center justify-between pr-16 2xl:pr-0 text-xs tracking-widest uppercase text-muted-foreground"
+          style={{ fontFamily: "var(--font-instrument-sans)", animationDelay: introDelay(1.2) }}
         >
           <span className="flex items-center gap-2">
             <Diamond size={7} className="text-muted-foreground" />
             Bekasi, Indonesia
           </span>
-          <motion.span
-            animate={{ opacity: [0.3, 1, 0.3] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            Scroll ↓
-          </motion.span>
-        </motion.div>
+          <span className="animate-pulse">Scroll ↓</span>
+        </div>
       </div>
     </section>
   );

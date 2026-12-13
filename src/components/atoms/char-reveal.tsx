@@ -12,7 +12,7 @@ interface CharRevealProps {
   stagger?: number;
   /** Duration of each character reveal (s) */
   duration?: number;
-  /** Trigger immediately or wait for viewport */
+  /** "mount" is plain CSS so it plays before JavaScript loads; "viewport" waits for scroll */
   trigger?: "mount" | "viewport";
   as?: "h1" | "h2" | "h3" | "p" | "span" | "div";
 }
@@ -36,6 +36,30 @@ export function CharReveal({
   const words = text.split(" ");
   const delayS = delay / 1000;
 
+  if (trigger === "mount") {
+    let index = 0;
+    return (
+      <span className={cn("inline-flex flex-wrap gap-x-[0.25em]", className)} aria-label={text}>
+        {words.map((word, wi) => (
+          <span key={wi} className="inline-flex">
+            {word.split("").map((char, ci) => (
+              <span
+                key={ci}
+                className="inline-block animate-char-reveal"
+                style={{
+                  animationDelay: `calc(var(--intro-pace) * ${(delayS + stagger * index++).toFixed(2)}s)`,
+                  animationDuration: `${duration}s`,
+                }}
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+    );
+  }
+
   const containerVariants = {
     hidden: {},
     visible: { transition: { staggerChildren: stagger, delayChildren: delayS } },
@@ -57,18 +81,12 @@ export function CharReveal({
     },
   };
 
-  const viewportOptions =
-    trigger === "viewport"
-      ? { once: true, margin: "-10% 0px" }
-      : undefined;
-
   return (
     <motion.span
       variants={containerVariants}
       initial="hidden"
-      animate={trigger === "mount" ? "visible" : undefined}
-      whileInView={trigger === "viewport" ? "visible" : undefined}
-      viewport={viewportOptions}
+      whileInView="visible"
+      viewport={{ once: true, margin: "-10% 0px" }}
       className={cn("inline-flex flex-wrap gap-x-[0.25em]", className)}
       aria-label={text}
     >
